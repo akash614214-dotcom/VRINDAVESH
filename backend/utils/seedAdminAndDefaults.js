@@ -107,20 +107,35 @@ const DEFAULT_CATEGORIES = [
 ];
 
 async function seedAdminAndDefaults() {
-  // 1. Seed single Admin account if ADMIN_EMAIL & ADMIN_PASSWORD are provided in backend/.env
+  // 1. Seed or sync single Admin account if ADMIN_EMAIL & ADMIN_PASSWORD are provided in backend/.env
   const adminEmail = process.env.ADMIN_EMAIL;
   const adminPassword = process.env.ADMIN_PASSWORD;
   if (adminEmail && adminPassword) {
+    const normalizedEmail = adminEmail.trim().toLowerCase();
     const existingAdmin = await User.findOne({ role: "admin" });
     if (!existingAdmin) {
       await User.create({
         fullName: process.env.ADMIN_NAME || "Vrindavesh Admin",
-        email: adminEmail.toLowerCase(),
+        email: normalizedEmail,
         contact: process.env.ADMIN_CONTACT || "0000000000",
         password: adminPassword,
         role: "admin"
       });
-      console.log(`Single admin account created for ${adminEmail}`);
+      console.log(`Single admin account created for ${normalizedEmail}`);
+    } else {
+      let updated = false;
+      if (existingAdmin.email !== normalizedEmail) {
+        existingAdmin.email = normalizedEmail;
+        updated = true;
+      }
+      if (!(await existingAdmin.comparePassword(adminPassword))) {
+        existingAdmin.password = adminPassword;
+        updated = true;
+      }
+      if (updated) {
+        await existingAdmin.save();
+        console.log(`Single admin account synced for ${normalizedEmail}`);
+      }
     }
   }
 

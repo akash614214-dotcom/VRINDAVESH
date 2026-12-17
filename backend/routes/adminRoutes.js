@@ -14,8 +14,8 @@ const Review = require("../models/Review");
 
 const router = express.Router();
 
-// TEMP TESTING: Auth disabled temporarily for admin UI testing (re-enable before launch!)
-// router.use(requireAuth, requireAdmin);
+// Protect all admin API routes with JWT + 2-step Admin verification
+router.use(requireAuth, requireAdmin);
 
 function summarizeOrders(orders) {
   const paymentTotals = { UPI: 0, Card: 0, NetBanking: 0, COD: 0 };

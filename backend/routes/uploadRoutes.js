@@ -19,8 +19,8 @@ const upload = multer({
   }
 });
 
-// TEMP TESTING: Auth disabled temporarily for admin UI testing (re-enable before launch!)
-// router.use(requireAuth, requireAdmin);
+// Protect all upload routes with JWT + 2-step Admin verification
+router.use(requireAuth, requireAdmin);
 
 // POST /api/admin/upload -> Upload 1 to 8 images to Cloudinary
 router.post("/", upload.array("images", 8), async (req, res) => {

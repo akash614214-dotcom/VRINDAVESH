@@ -58,6 +58,14 @@
     shell.appendChild(sidebar);
     shell.appendChild(mainEl);
 
+    const storedUser = (() => {
+      try {
+        return JSON.parse(localStorage.getItem("vrindaveshAdminUser") || "null");
+      } catch {
+        return null;
+      }
+    })();
+
     mainEl.insertAdjacentHTML(
       "afterbegin",
       `<header class="admin-topbar">
@@ -65,14 +73,51 @@
           <h1>${pageTitle}</h1>
           <p>${pageDesc}</p>
         </div>
-        <span class="admin-user-pill">Admin (Test Mode)</span>
+        <span class="admin-user-pill" id="adminUserPill">${storedUser?.fullName || "Admin"}</span>
       </header>`
     );
   }
 
   document.body.insertAdjacentHTML(
     "beforeend",
-    `<div class="toast-notice" id="shellToast" role="status" aria-live="polite"></div>`
+    `<div class="toast-notice" id="shellToast" role="status" aria-live="polite"></div>
+    <div class="admin-auth-gate" id="adminAuthGate" role="dialog" aria-modal="true" aria-labelledby="adminGateTitle">
+      <div class="admin-auth-card">
+        <div class="admin-auth-head">
+          <img src="../assets/logo.png" alt="Vrindavesh Logo" />
+          <div>
+            <h2 id="adminGateTitle">Admin Access</h2>
+            <p id="adminGateSubtitle">Step 1 of 2: Sign in with admin credentials</p>
+          </div>
+        </div>
+        <form class="admin-auth-form" id="adminStep1Form">
+          <label>
+            Admin Email
+            <input type="email" id="adminLoginEmail" required autocomplete="username" placeholder="Enter admin email" />
+          </label>
+          <label>
+            Password
+            <input type="password" id="adminLoginPassword" required autocomplete="current-password" placeholder="Enter password" />
+          </label>
+          <p class="admin-auth-error" id="adminStep1Error"></p>
+          <div class="admin-auth-actions">
+            <a href="../main/index.html" class="admin-auth-btn-secondary" style="text-decoration:none;">Storefront</a>
+            <button type="submit" class="admin-auth-btn-primary" id="adminStep1Btn">Continue</button>
+          </div>
+        </form>
+        <form class="admin-auth-form" id="adminStep2Form" style="display:none;">
+          <label>
+            Secret Key
+            <input type="password" id="adminSecretKeyInput" required autocomplete="one-time-code" placeholder="Enter admin secret key" />
+          </label>
+          <p class="admin-auth-error" id="adminStep2Error"></p>
+          <div class="admin-auth-actions">
+            <button type="button" class="admin-auth-btn-secondary" id="adminStep2BackBtn">Back</button>
+            <button type="submit" class="admin-auth-btn-primary" id="adminStep2Btn">Verify &amp; Enter</button>
+          </div>
+        </form>
+      </div>
+    </div>`
   );
 
   function showAdminToast(msg, type = "default") {
@@ -89,6 +134,83 @@
     localStorage.setItem("vrindaveshAdminLogs", JSON.stringify(logs.slice(0, 50)));
   }
 
+  const authGate = document.getElementById("adminAuthGate");
+  const step1Form = document.getElementById("adminStep1Form");
+  const step2Form = document.getElementById("adminStep2Form");
+  const gateSubtitle = document.getElementById("adminGateSubtitle");
+  const step1Error = document.getElementById("adminStep1Error");
+  const step2Error = document.getElementById("adminStep2Error");
+  let pendingChallengeToken = null;
+
+  function openAdminGate() {
+    pendingChallengeToken = null;
+    step1Form.style.display = "flex";
+    step2Form.style.display = "none";
+    gateSubtitle.textContent = "Step 1 of 2: Sign in with admin credentials";
+    step1Error.textContent = "";
+    step2Error.textContent = "";
+    authGate.classList.add("open");
+  }
+
+  step1Form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    step1Error.textContent = "";
+    const btn = document.getElementById("adminStep1Btn");
+    btn.disabled = true;
+    try {
+      const email = document.getElementById("adminLoginEmail").value.trim();
+      const password = document.getElementById("adminLoginPassword").value;
+      const res = await fetch(`${API_ROOT}/auth/admin/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || "Invalid credentials.");
+      pendingChallengeToken = data.challengeToken;
+      step1Form.style.display = "none";
+      step2Form.style.display = "flex";
+      gateSubtitle.textContent = "Step 2 of 2: Enter admin secret key";
+      document.getElementById("adminSecretKeyInput").value = "";
+      document.getElementById("adminSecretKeyInput").focus();
+    } catch (err) {
+      step1Error.textContent = err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById("adminStep2BackBtn").addEventListener("click", openAdminGate);
+
+  step2Form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    step2Error.textContent = "";
+    const btn = document.getElementById("adminStep2Btn");
+    btn.disabled = true;
+    try {
+      const secretKey = document.getElementById("adminSecretKeyInput").value.trim();
+      const res = await fetch(`${API_ROOT}/auth/admin/verify-secret`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ challengeToken: pendingChallengeToken, secretKey })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || "Secret key verification failed.");
+      localStorage.setItem("vrindaveshAdminToken", data.token);
+      localStorage.setItem("vrindaveshAdminUser", JSON.stringify(data.user));
+      authGate.classList.remove("open");
+      window.location.reload();
+    } catch (err) {
+      step2Error.textContent = err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  if (!localStorage.getItem("vrindaveshAdminToken")) {
+    openAdminGate();
+  }
+
   async function adminFetch(path, options = {}) {
     const token = localStorage.getItem("vrindaveshAdminToken");
     const isForm = options.body instanceof FormData;
@@ -101,6 +223,12 @@
       }
     });
     const data = await res.json();
+    if (res.status === 401 || res.status === 403) {
+      localStorage.removeItem("vrindaveshAdminToken");
+      localStorage.removeItem("vrindaveshAdminUser");
+      openAdminGate();
+      throw new Error(data.message || "Admin authentication required.");
+    }
     if (!res.ok) throw new Error(data.message || "Request failed.");
     return data;
   }
