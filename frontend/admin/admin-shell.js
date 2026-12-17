@@ -1,6 +1,6 @@
 // Shared Admin Sidebar, Topbar, API Fetch & Activity Logger across all 16 Admin Pages
 (function initAdminShell() {
-  const API_ROOT = "http://localhost:5000/api";
+  const API_ROOT = "https://vrindavesh.onrender.com/api";
   const NAV_ITEMS = [
     { href: "admin.html", label: "Dashboard", desc: "Business overview" },
     { href: "products.html", label: "Products", desc: "Products and variants" },

@@ -51,7 +51,7 @@ async function loadOrders() {
   }
 
   try {
-    const res = await fetch("http://localhost:5000/api/orders/my", {
+    const res = await fetch("https://vrindavesh.onrender.com/api/orders/my", {
       headers: { Authorization: `Bearer ${token}` }
     });
     const orders = await res.json();
@@ -200,7 +200,7 @@ ordersContainer.addEventListener("click", async (e) => {
 
   const token = localStorage.getItem("vrindaveshToken");
   try {
-    const res = await fetch(`http://localhost:5000/api/orders/${cancelBtn.dataset.cancelId}/cancel`, {
+    const res = await fetch(`https://vrindavesh.onrender.com/api/orders/${cancelBtn.dataset.cancelId}/cancel`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
@@ -232,7 +232,7 @@ ordersContainer.addEventListener("submit", async (e) => {
   const comment = form.querySelector("[name='comment']").value.trim();
 
   try {
-    const res = await fetch(`http://localhost:5000/api/orders/${form.dataset.reviewForm}/review`, {
+    const res = await fetch(`https://vrindavesh.onrender.com/api/orders/${form.dataset.reviewForm}/review`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

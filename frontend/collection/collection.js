@@ -139,7 +139,7 @@ const SAMPLE_PRODUCTS = [
 // =========================================================
 // 3. STATE & DOM REFERENCES
 // =========================================================
-const STORE_API = "http://localhost:5000/api";
+const STORE_API = "https://vrindavesh.onrender.com/api";
 let activeProducts = [...SAMPLE_PRODUCTS];
 let dbProductsCache = [];
 let feedMode = "static";

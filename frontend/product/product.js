@@ -182,7 +182,7 @@ applyProductToUI(product);
 // Fetch live product from MongoDB if rawId is a MongoDB ObjectId (24 chars), plus store shipping settings
 (async function loadLiveProductAndSettings() {
   try {
-    const settingsRes = await fetch("http://localhost:5000/api/store/settings");
+    const settingsRes = await fetch("https://vrindavesh.onrender.com/api/store/settings");
     if (settingsRes.ok) {
       const s = await settingsRes.json();
       titefitCharge = Number(s.titefitCharge) || 0;
@@ -197,7 +197,7 @@ applyProductToUI(product);
     }
 
     if (rawId.length === 24) {
-      const res = await fetch(`http://localhost:5000/api/products/${rawId}`);
+      const res = await fetch(`https://vrindavesh.onrender.com/api/products/${rawId}`);
       if (res.ok) {
         const dbP = await res.json();
         const sellPrice = dbP.discountPrice && dbP.discountPrice > 0 ? dbP.discountPrice : dbP.price;
@@ -374,7 +374,7 @@ document.getElementById("bnApplyCouponBtn").addEventListener("click", async () =
   const subtotal = unitPrice * quantity;
 
   try {
-    const res = await fetch("http://localhost:5000/api/store/offers/validate", {
+    const res = await fetch("https://vrindavesh.onrender.com/api/store/offers/validate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ code, orderAmount: subtotal })
@@ -419,7 +419,7 @@ document.getElementById("buyNowForm").addEventListener("submit", async (e) => {
 
   buyNowStatus.textContent = "Placing your order...";
   try {
-    const res = await fetch("http://localhost:5000/api/orders", {
+    const res = await fetch("https://vrindavesh.onrender.com/api/orders", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

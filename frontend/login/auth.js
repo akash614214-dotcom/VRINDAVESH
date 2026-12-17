@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:5000/api/auth";
+const API_BASE = "https://vrindavesh.onrender.com/api/auth";
 
 // =========================================================
 // 1. TAB SWITCHING (Login <-> Register)

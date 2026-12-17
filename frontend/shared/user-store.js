@@ -1,6 +1,6 @@
 // Shared Per-User Wishlist, Cart & Orders Manager (MongoDB Backend)
 (function initVrindaveshStore() {
-  const API_ROOT = "http://localhost:5000/api";
+  const API_ROOT = "https://vrindavesh.onrender.com/api";
   let userWishlist = [];
   let userCart = [];
   let savedAddress = {};

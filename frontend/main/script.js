@@ -111,7 +111,7 @@ contactForm.addEventListener("submit", async (event) => {
 
   formStatus.textContent = "Sending message...";
   try {
-    const res = await fetch("http://localhost:5000/api/contact", {
+    const res = await fetch("https://vrindavesh.onrender.com/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ fullName: name, email, message })
