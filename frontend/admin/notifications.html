@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notifications — Vrindavesh Admin</title>
+  <link rel="stylesheet" href="../main/styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body" data-page-title="Notifications" data-page-desc="Customer and admin alerts">
+  <main class="admin-main">
+    <section class="admin-card">
+      <h2>Live Store Alerts</h2>
+      <div id="alertsList" class="stack-list"></div>
+    </section>
+  </main>
+  <script src="admin-shell.js"></script>
+  <script>
+    (async () => {
+      const { adminFetch } = window.adminCore;
+      const [orders, prods, contacts] = await Promise.all([
+        adminFetch("/admin/orders"),
+        adminFetch("/admin/products"),
+        adminFetch("/admin/contacts")
+      ]);
+      const alerts = [];
+      orders.filter((o) => o.status === "Order Placed").forEach((o) =>
+        alerts.push(`New Order #${o._id.slice(-6).toUpperCase()} from ${o.shippingAddress?.fullName || "Customer"} (₹${o.totalAmount})`)
+      );
+      prods.filter((p) => p.stock <= 5).forEach((p) =>
+        alerts.push(`Low Stock Alert: ${p.productName} has ${p.stock} unit(s) left.`)
+      );
+      contacts.slice(0, 5).forEach((c) =>
+        alerts.push(`Contact Inquiry from ${c.fullName}: "${c.message}"`)
+      );
+      document.getElementById("alertsList").innerHTML =
+        alerts.map((msg) => `<div class="list-item-card"><span>${msg}</span></div>`).join("") ||
+        `<div class="list-item-card"><span>No new alerts right now.</span></div>`;
+    })();
+  </script>
+</body>
+</html>

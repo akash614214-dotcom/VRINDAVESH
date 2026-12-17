@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders &amp; Tracking — Vrindavesh</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../main/styles.css" />
+  <link rel="stylesheet" href="orders.css" />
+</head>
+<body class="orders-body">
+
+  <!-- 1. NAVBAR -->
+  <header class="orders-navbar-wrap">
+    <div class="orders-navbar">
+      <a href="../main/index.html" class="nav-brand">
+        <img src="../assets/logo.png" alt="Vrindavesh Logo" class="brand-logo" />
+        <img src="../assets/vrindavesh-wordmark.png" alt="Vrindavesh" class="nav-wordmark" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="../main/index.html#home">Home</a>
+        <a href="../collection/collection.html">Collections</a>
+        <a href="../main/index.html#about">About Us</a>
+        <a href="../main/index.html#contact">Contact Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="wishlistNavBtn" aria-label="Wishlist" title="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="badge" id="wishlistBadge">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="cartNavBtn" aria-label="Cart" title="Shopping Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="badge" id="cartBadge">0</span>
+        </button>
+
+        <a href="../login/login.html" class="icon-btn" id="profileBtn" aria-label="Profile" title="Sign In / Profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. ORDERS HEADER & LIST -->
+  <main class="orders-container">
+    <div class="orders-page-head">
+      <div>
+        <span class="section-label">ORDER TRACKING</span>
+        <h1 class="section-title">My Orders &amp; Status</h1>
+        <p class="orders-subtitle">Track your order progress, estimated delivery, next steps, or manage cancellations.</p>
+      </div>
+      <a href="../collection/collection.html" class="btn btn-primary">Continue Shopping</a>
+    </div>
+
+    <div id="ordersContainer" class="orders-feed">
+      <p class="orders-loading">Loading your orders...</p>
+    </div>
+  </main>
+
+  <!-- Toast Notice -->
+  <div class="toast-notice" id="ordersToast" role="status" aria-live="polite"></div>
+
+  <script src="../shared/terms.js"></script>
+  <script src="../shared/user-store.js"></script>
+  <script src="../shared/profile-menu.js"></script>
+  <script src="orders.js"></script>
+</body>
+</html>

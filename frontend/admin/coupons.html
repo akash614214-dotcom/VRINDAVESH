@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coupons &amp; Discounts — Vrindavesh Admin</title>
+  <link rel="stylesheet" href="../main/styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body" data-page-title="Coupons & Discounts" data-page-desc="Promotional offers">
+  <main class="admin-main">
+    <section class="admin-card">
+      <h2>Create Promotional Offer</h2>
+      <form id="offerForm" class="admin-grid-form">
+        <label>Offer Title * <input type="text" id="offerTitle" placeholder="e.g. Festive 10% Off" required /></label>
+        <label>Coupon Code * <input type="text" id="offerCode" placeholder="e.g. FESTIVE10" required /></label>
+        <label>Discount Type
+          <select id="offerType"><option value="percent">Percent (%)</option><option value="flat">Flat (₹)</option></select>
+        </label>
+        <label>Discount Value * <input type="number" id="offerValue" min="1" required /></label>
+        <label>Min Order Amount (₹) <input type="number" id="offerMin" value="0" min="0" /></label>
+        <label>Valid Till <input type="date" id="offerValid" /></label>
+        <div class="full-span"><button type="submit" class="btn btn-primary">Save Offer</button></div>
+      </form>
+    </section>
+    <section class="admin-card">
+      <h2>Active &amp; Saved Offers</h2>
+      <div id="offersList" class="stack-list"></div>
+    </section>
+  </main>
+
+  <script src="admin-shell.js"></script>
+  <script>
+    const { adminFetch, showAdminToast, logActivity } = window.adminCore;
+    async function loadOffers() {
+      const offers = await adminFetch("/admin/offers");
+      document.getElementById("offersList").innerHTML = offers.map((o) => `
+        <div class="list-item-card">
+          <span><strong>${o.code}</strong> &mdash; ${o.title} (${o.discountValue}${o.discountType === "percent" ? "%" : "₹"} off, Min &#8377;${o.minOrderAmount})</span>
+          <button type="button" class="btn-sm-danger" data-del="${o._id}">Delete</button>
+        </div>`).join("") || "<p>No offers created yet.</p>";
+    }
+    document.getElementById("offerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await adminFetch("/admin/offers", {
+        method: "POST",
+        body: JSON.stringify({
+          title: document.getElementById("offerTitle").value.trim(),
+          code: document.getElementById("offerCode").value.trim(),
+          discountType: document.getElementById("offerType").value,
+          discountValue: Number(document.getElementById("offerValue").value),
+          minOrderAmount: Number(document.getElementById("offerMin").value) || 0,
+          validTill: document.getElementById("offerValid").value || null
+        })
+      });
+      logActivity(`Created coupon: ${document.getElementById("offerCode").value.trim()}`);
+      e.target.reset();
+      showAdminToast("Offer saved!", "success");
+      loadOffers();
+    });
+    document.getElementById("offersList").addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-del]");
+      if (b) { await adminFetch(`/admin/offers/${b.dataset.del}`, { method: "DELETE" }); loadOffers(); }
+    });
+    loadOffers();
+  </script>
+</body>
+</html>

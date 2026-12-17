@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customers — Vrindavesh Admin</title>
+  <link rel="stylesheet" href="../main/styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body" data-page-title="Customers" data-page-desc="Customer records">
+  <main class="admin-main">
+    <div class="report-split">
+      <section class="admin-card">
+        <h2>Registered Customers</h2>
+        <div id="customersList" class="stack-list"></div>
+      </section>
+      <section class="admin-card">
+        <h2>Contact Us Inquiries</h2>
+        <div id="contactsList" class="stack-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="admin-shell.js"></script>
+  <script>
+    const { adminFetch, showAdminToast } = window.adminCore;
+    async function loadAll() {
+      const [customers, contacts] = await Promise.all([adminFetch("/admin/customers"), adminFetch("/admin/contacts")]);
+      document.getElementById("customersList").innerHTML = customers.map((c) => `
+        <div class="list-item-card">
+          <div><strong>${c.fullName}</strong> (${c.email})<br>
+          <small>Contact: ${c.contact} | Saved PIN: ${c.savedAddress?.pinCode || "—"}</small></div>
+        </div>`).join("") || "<p>No customers yet.</p>";
+      document.getElementById("contactsList").innerHTML = contacts.map((m) => `
+        <div class="list-item-card">
+          <div><strong>${m.fullName}</strong> (${m.email})<br><small>${m.message}</small></div>
+          <button type="button" class="btn-sm-danger" data-del="${m._id}">Delete</button>
+        </div>`).join("") || "<p>No inquiries yet.</p>";
+    }
+    document.getElementById("contactsList").addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-del]");
+      if (b) { await adminFetch(`/admin/contacts/${b.dataset.del}`, { method: "DELETE" }); showAdminToast("Inquiry removed"); loadAll(); }
+    });
+    loadAll();
+  </script>
+</body>
+</html>

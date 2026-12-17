@@ -1,0 +1,433 @@
+/* =========================================================
+   VRINDAVESH — INDIVIDUAL PRODUCT DETAIL PAGE
+   ========================================================= */
+.product-body {
+  min-height: 100vh;
+  background-color: var(--ivory);
+  background-image: url("../assets/product-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--brown);
+}
+
+/* Navbar */
+.prod-navbar-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(248, 244, 236, 0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(176, 138, 74, 0.35);
+}
+
+.prod-navbar {
+  width: min(1240px, 94%);
+  margin: 0 auto;
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.prod-container {
+  width: min(1140px, 94%);
+  min-height: calc(100vh - 74px);
+  margin: 0 auto;
+  padding: 36px 0;
+  display: flex;
+  align-items: center;
+}
+
+.product-showcase {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 44px;
+  align-items: center;
+}
+
+/* Left Gallery: Main Image on Top + 4 Thumbnails Below */
+.gallery-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  max-width: 460px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.thumb-list {
+  order: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.thumb-btn {
+  padding: 0;
+  border: 2px solid rgba(176, 138, 74, 0.4);
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: var(--white);
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.thumb-btn.active,
+.thumb-btn:hover {
+  border-color: var(--maroon);
+}
+
+.thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.main-image-box {
+  position: relative;
+  order: 1;
+  background-color: var(--sandstone);
+  border: 1px solid rgba(176, 138, 74, 0.5);
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 4 / 4.4;
+  box-shadow: 0 18px 40px rgba(48, 37, 31, 0.14);
+}
+
+.img-slide-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background-color: rgba(248, 244, 236, 0.9);
+  color: var(--maroon);
+  font-size: 1.5rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 5;
+  box-shadow: 0 4px 12px rgba(48, 37, 31, 0.16);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.img-slide-btn:hover {
+  background-color: var(--maroon);
+  color: var(--ivory);
+}
+
+.img-slide-btn.prev { left: 12px; }
+.img-slide-btn.next { right: 12px; }
+
+.main-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* Right Details */
+.breadcrumb {
+  font-size: 0.84rem;
+  color: var(--brown-muted);
+  margin-bottom: 10px;
+}
+
+.breadcrumb a:hover {
+  color: var(--maroon);
+}
+
+.prod-title {
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  line-height: 1.12;
+  margin-bottom: 14px;
+}
+
+.prod-price-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.prod-price {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+.prod-mrp {
+  font-size: 1.1rem;
+  text-decoration: line-through;
+  color: var(--brown-muted);
+}
+
+.prod-discount {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: rgba(176, 138, 74, 0.28);
+  color: var(--maroon);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.prod-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.stars {
+  color: var(--gold);
+  font-size: 1.05rem;
+}
+
+.rating-text {
+  font-size: 0.84rem;
+  color: var(--brown-muted);
+}
+
+.prod-description {
+  font-size: 0.96rem;
+  color: var(--brown-muted);
+  margin-bottom: 22px;
+}
+
+/* Options: Size + TiteFit + Colour */
+.option-block {
+  margin-bottom: 18px;
+}
+
+.option-label-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.option-label {
+  font-weight: 600;
+}
+
+.option-selected {
+  color: var(--maroon);
+  font-weight: 600;
+}
+
+.size-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.size-pill {
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(176, 138, 74, 0.55);
+  background-color: rgba(255, 255, 255, 0.85);
+  color: var(--brown);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.size-pill.active {
+  background-color: var(--maroon);
+  color: var(--ivory);
+  border-color: var(--maroon);
+}
+
+.titefit-box {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--gold);
+}
+
+.titefit-note {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--maroon);
+  margin-bottom: 10px;
+}
+
+.titefit-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.titefit-inputs label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--brown-muted);
+}
+
+.titefit-inputs input {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(176, 138, 74, 0.6);
+  background-color: var(--ivory);
+  font-family: inherit;
+  font-size: 0.88rem;
+}
+
+.color-swatches {
+  display: flex;
+  gap: 12px;
+}
+
+.color-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid rgba(176, 138, 74, 0.6);
+  cursor: pointer;
+}
+
+.color-dot.active {
+  outline: 2px solid var(--maroon);
+  outline-offset: 2px;
+}
+
+/* Quantity + Add to Cart + Buy Now */
+.action-row {
+  display: flex;
+  gap: 14px;
+  margin-top: 22px;
+  margin-bottom: 12px;
+}
+
+.qty-stepper {
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(176, 138, 74, 0.65);
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+}
+
+.qty-stepper button {
+  width: 38px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  font-size: 1.15rem;
+  color: var(--brown);
+  cursor: pointer;
+}
+
+.qty-stepper span {
+  min-width: 34px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.btn-add-cart {
+  flex: 1;
+  padding: 12px 22px;
+  border-radius: 12px;
+  border: 1px solid var(--gold);
+  background-color: #B4782E;
+  color: var(--white);
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-add-cart:hover {
+  background-color: var(--maroon);
+}
+
+.btn-buy-now {
+  width: 100%;
+  padding: 13px 22px;
+  border-radius: 12px;
+  border: 1.5px solid var(--gold);
+  background-color: rgba(255, 255, 255, 0.72);
+  color: var(--brown);
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-buy-now:hover {
+  background-color: var(--maroon);
+  color: var(--ivory);
+}
+
+/* Bottom Benefits Strip */
+.benefits-strip {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(176, 138, 74, 0.4);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.benefit-item strong {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--maroon);
+}
+
+.benefit-item span {
+  font-size: 0.78rem;
+  color: var(--brown-muted);
+}
+
+.buy-summary {
+  background-color: var(--white);
+  border: 1px solid rgba(176, 138, 74, 0.45);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-top: 12px;
+  font-size: 0.88rem;
+}
+
+.checkout-form textarea {
+  padding: 10px 12px;
+  border: 1px solid rgba(176, 138, 74, 0.5);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  background-color: var(--white);
+}
+
+@media (max-width: 900px) {
+  .product-showcase {
+    grid-template-columns: 1fr;
+  }
+  .gallery-col {
+    grid-template-columns: 1fr;
+  }
+  .thumb-list {
+    grid-template-columns: repeat(4, 1fr);
+    order: 2;
+  }
+  .benefits-strip,
+  .titefit-inputs {
+    grid-template-columns: 1fr;
+  }
+}

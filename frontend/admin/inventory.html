@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory — Vrindavesh Admin</title>
+  <link rel="stylesheet" href="../main/styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body" data-page-title="Inventory" data-page-desc="Stock and alerts">
+  <main class="admin-main">
+    <section class="admin-card">
+      <h2>Stock Levels &amp; Quick Restock</h2>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Product</th><th>Current Stock</th><th>Alert</th><th>Availability</th><th>Quick Restock</th></tr></thead>
+          <tbody id="invBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="admin-shell.js"></script>
+  <script>
+    const { adminFetch, showAdminToast, logActivity } = window.adminCore;
+    async function loadInventory() {
+      const prods = await adminFetch("/admin/products");
+      document.getElementById("invBody").innerHTML = prods.map((p) => {
+        const alertTag = p.stock === 0 ? `<span class="status-pill off">Out of Stock</span>` : p.stock <= 5 ? `<span class="status-pill off">Low (${p.stock})</span>` : `<span class="status-pill on">Healthy</span>`;
+        return `
+          <tr>
+            <td><strong>${p.productName}</strong><br><small>${p.mainCategory}</small></td>
+            <td><strong>${p.stock}</strong></td>
+            <td>${alertTag}</td>
+            <td><button type="button" class="status-pill ${p.isAvailable ? "on" : "off"}" data-avail="${p._id}">${p.isAvailable ? "Available" : "Not Available"}</button></td>
+            <td><button type="button" class="btn-sm-gold" data-add10="${p._id}" data-curr="${p.stock}">+10 Stock</button></td>
+          </tr>`;
+      }).join("");
+    }
+    document.getElementById("invBody").addEventListener("click", async (e) => {
+      const a = e.target.closest("[data-avail]");
+      if (a) { await adminFetch(`/admin/products/${a.dataset.avail}/availability`, { method: "PATCH" }); return loadInventory(); }
+      const r = e.target.closest("[data-add10]");
+      if (r) {
+        const nextStock = Number(r.dataset.curr) + 10;
+        await adminFetch(`/admin/products/${r.dataset.add10}`, { method: "PUT", body: JSON.stringify({ stock: nextStock, isAvailable: true }) });
+        logActivity(`Restocked product (+10 -> ${nextStock})`);
+        showAdminToast("Stock updated!", "success");
+        loadInventory();
+      }
+    });
+    loadInventory();
+  </script>
+</body>
+</html>

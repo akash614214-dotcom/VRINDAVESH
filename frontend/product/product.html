@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — Vrindavesh</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../main/styles.css" />
+  <link rel="stylesheet" href="product.css" />
+</head>
+<body class="product-body">
+
+  <!-- 1. TOP NAVBAR -->
+  <header class="prod-navbar-wrap">
+    <div class="prod-navbar">
+      <a href="../main/index.html" class="nav-brand">
+        <img src="../assets/logo.png" alt="Vrindavesh Logo" class="brand-logo" />
+        <img src="../assets/vrindavesh-wordmark.png" alt="Vrindavesh" class="nav-wordmark" />
+      </a>
+
+      <nav class="nav-links">
+        <a href="../main/index.html#home">Home</a>
+        <a href="../collection/collection.html">Collections</a>
+        <a href="../main/index.html#about">About</a>
+        <a href="../main/index.html#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="wishlistNavBtn" aria-label="Wishlist" title="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="badge" id="wishlistBadge">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="cartNavBtn" aria-label="Cart" title="Shopping Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="badge" id="cartBadge">0</span>
+        </button>
+
+        <a href="../login/login.html" class="icon-btn" id="profileBtn" aria-label="Profile" title="Sign In / Profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. MAIN PRODUCT SHOWCASE -->
+  <main class="prod-container">
+    <section class="product-showcase">
+      <!-- Left: Vertical Thumbnails + Main Image -->
+      <div class="gallery-col">
+        <div class="thumb-list" id="thumbList"></div>
+        <div class="main-image-box">
+          <button type="button" class="img-slide-btn prev" id="imgPrevBtn" aria-label="Previous image">&#8249;</button>
+          <img src="../assets/kurta.png" alt="Product Image" id="mainProductImg" />
+          <button type="button" class="img-slide-btn next" id="imgNextBtn" aria-label="Next image">&#8250;</button>
+        </div>
+      </div>
+
+      <!-- Right: Product Details -->
+      <div class="details-col">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../main/index.html">Home</a> &rsaquo;
+          <a href="../collection/collection.html">Collections</a> &rsaquo;
+          <span id="crumbSub">Kurta Sets</span>
+        </nav>
+
+        <h1 class="prod-title" id="prodTitle">Handloom Cotton Kurta</h1>
+
+        <!-- Price with / without discount -->
+        <div class="prod-price-row">
+          <span class="prod-price" id="prodPrice">&#8377;1,299</span>
+          <span class="prod-mrp" id="prodMrp">&#8377;1,599</span>
+          <span class="prod-discount" id="prodDiscount">19% OFF</span>
+        </div>
+
+        <!-- Honest Ratings Slot (no fake reviews) -->
+        <div class="prod-rating-row">
+          <span class="stars" aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</span>
+          <span class="rating-text" id="prodRatingText">No customer reviews yet (Genuine reviews appear after purchase)</span>
+        </div>
+
+        <p class="prod-description" id="prodDescription">
+          Crafted from breathable traditional Indian fabric for pooja, rituals, and festive occasions.
+        </p>
+
+        <!-- Size Selector: Standard + TiteFit (manual cms) -->
+        <div class="option-block">
+          <div class="option-label-row">
+            <span class="option-label">Size:</span>
+            <span class="option-selected" id="selectedSizeLabel">M</span>
+          </div>
+          <div class="size-pills" id="sizePills">
+            <button type="button" class="size-pill" data-size="S">S</button>
+            <button type="button" class="size-pill active" data-size="M">M</button>
+            <button type="button" class="size-pill" data-size="L">L</button>
+            <button type="button" class="size-pill" data-size="XL">XL</button>
+            <button type="button" class="size-pill" data-size="XXL">XXL</button>
+            <button type="button" class="size-pill titefit-pill" data-size="TiteFit">TiteFit (Custom cm)</button>
+          </div>
+
+          <!-- TiteFit Manual Measurements (shown only when TiteFit is selected) -->
+          <div class="titefit-box" id="titefitBox" hidden>
+            <p class="titefit-note">Enter your custom measurements in centimeters (cm):</p>
+            <div class="titefit-inputs">
+              <label>Chest (cm)
+                <input type="number" id="tfChest" min="50" max="180" placeholder="e.g. 102" />
+              </label>
+              <label>Length (cm)
+                <input type="number" id="tfLength" min="40" max="160" placeholder="e.g. 108" />
+              </label>
+              <label>Shoulder (cm)
+                <input type="number" id="tfShoulder" min="30" max="80" placeholder="e.g. 46" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quantity + Add to Cart -->
+        <div class="action-row">
+          <div class="qty-stepper">
+            <button type="button" id="qtyMinus" aria-label="Decrease quantity">&minus;</button>
+            <span id="qtyValue">1</span>
+            <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+          </div>
+
+          <button type="button" class="btn-add-cart" id="addToCartBtn">
+            Add to Cart
+          </button>
+        </div>
+
+        <!-- Buy Now (Requires Login) -->
+        <button type="button" class="btn-buy-now" id="buyNowBtn">
+          Buy Now &rarr;
+        </button>
+
+        <!-- Other Charges / Benefits Strip -->
+        <div class="benefits-strip">
+          <div class="benefit-item">
+            <strong>Shipping</strong>
+            <span>[Free above ₹amount / Standard charges]</span>
+          </div>
+          <div class="benefit-item">
+            <strong>Easy Returns</strong>
+            <span>Within 7 Days (unused with tags)</span>
+          </div>
+          <div class="benefit-item">
+            <strong>Secure Payments</strong>
+            <span>UPI, Cards, Net Banking &amp; COD</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3. BUY NOW CHECKOUT MODAL (Opens when logged-in user clicks Buy Now) -->
+  <div class="modal-backdrop" id="buyNowModal" aria-hidden="true">
+    <div class="modal-box store-modal-box" role="dialog" aria-labelledby="buyNowTitle">
+      <div class="modal-header">
+        <div>
+          <span class="section-label">EXPRESS CHECKOUT</span>
+          <h3 id="buyNowTitle">Complete Your Order</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeBuyNowBtn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="buy-summary" id="buyNowSummary"></div>
+
+      <form id="buyNowForm" class="checkout-form" novalidate>
+        <div class="checkout-grid">
+          <input type="text" id="bnFullName" placeholder="Full Name *" required />
+          <input type="tel" id="bnMobile" placeholder="Mobile No. *" required />
+          <input type="tel" id="bnAltMobile" placeholder="Alternative Contact No." />
+          <input type="text" id="bnPin" placeholder="PIN Code *" required />
+        </div>
+
+        <textarea id="bnAddress" rows="2" placeholder="Full Address (House No., Street, Landmark) *" required></textarea>
+
+        <div class="checkout-grid">
+          <input type="text" id="bnCity" placeholder="City *" required />
+          <input type="text" id="bnState" placeholder="State *" required />
+        </div>
+
+        <select id="bnPayment" aria-label="Payment Type">
+          <option value="UPI">Payment Type: UPI</option>
+          <option value="Card">Payment Type: Debit / Credit Card</option>
+          <option value="NetBanking">Payment Type: Net Banking</option>
+          <option value="COD">Payment Type: Cash on Delivery</option>
+        </select>
+
+        <input type="text" id="bnNotes" placeholder="Other Required Details (delivery note, gift message, etc.)" />
+
+        <div class="coupon-row">
+          <input type="text" id="bnCouponInput" placeholder="Have a Coupon Code? (e.g. FESTIVE10)" />
+          <button type="button" class="btn-coupon" id="bnApplyCouponBtn">Apply</button>
+        </div>
+        <p class="coupon-msg" id="bnCouponMsg" aria-live="polite"></p>
+
+        <button type="submit" class="btn btn-primary">Confirm &amp; Place Order</button>
+        <p class="form-status" id="buyNowStatus" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notice -->
+  <div class="toast-notice" id="prodToast" role="status" aria-live="polite"></div>
+
+  <script src="../shared/terms.js"></script>
+  <script src="../shared/user-store.js"></script>
+  <script src="../shared/profile-menu.js"></script>
+  <script src="product.js"></script>
+</body>
+</html>

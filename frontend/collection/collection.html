@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collections — Vrindavesh</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+
+  <link rel="stylesheet" href="../main/styles.css" />
+  <link rel="stylesheet" href="collection.css" />
+</head>
+<body class="collection-body">
+
+  <!-- 1. TOP NAVBAR (Logo+Wordmark, Address | Searchbar | Wishlist, Orders, Cart, Profile) -->
+  <header class="coll-navbar-wrap">
+    <div class="coll-navbar">
+      <!-- Left: Logo, Wordmark & Address Button -->
+      <div class="coll-nav-left">
+        <a href="../main/index.html" class="nav-brand">
+          <img src="../assets/logo.png" alt="Vrindavesh Logo" class="brand-logo" />
+          <img src="../assets/vrindavesh-wordmark.png" alt="Vrindavesh" class="nav-wordmark" />
+        </a>
+
+        <button type="button" class="address-btn" id="addressBtn" title="Set Delivery PIN / Address">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span id="addressText">Deliver to: Select PIN</span>
+        </button>
+      </div>
+
+      <!-- Center: Searchbar with Fuse.js Autocomplete -->
+      <div class="coll-search-wrap" id="searchWrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search kurtas, dhotis, sarees, puja wear..."
+          aria-label="Search products"
+          autocomplete="off"
+        />
+        <div class="search-suggestions" id="searchSuggestions" role="listbox" aria-label="Search suggestions"></div>
+      </div>
+
+      <!-- Right: Wishlist, Orders, Cart, Profile -->
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="wishlistNavBtn" aria-label="Wishlist" title="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="badge" id="wishlistBadge">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="ordersNavBtn" aria-label="Orders" title="My Orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+            <line x1="12" y1="22.08" x2="12" y2="12" />
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="cartNavBtn" aria-label="Cart" title="Shopping Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="badge" id="cartBadge">0</span>
+        </button>
+
+        <a href="../login/login.html" class="icon-btn" id="profileBtn" aria-label="Profile" title="Sign In / Profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. SEQUENTIAL OFFER BANNERS (4 Slides, 100% Width, 12:2 / Wide Ratio) -->
+  <section class="offer-banner-section" aria-label="Promotional Offers">
+    <div class="banner-viewport">
+      <div class="banner-track" id="bannerTrack">
+        <div class="banner-slide">
+          <img src="../assets/ban1.png" alt="Offer Banner 1 — Festive Kurta &amp; Dhoti Collection" class="banner-img" />
+          <div class="banner-fallback-label">Offer Banner 1 (12:2 Ratio — Add Image src)</div>
+        </div>
+        <div class="banner-slide">
+          <img src="../assets/ban2.png" alt="Offer Banner 2 — Sacred Pooja &amp; Temple Wear" class="banner-img" />
+          <div class="banner-fallback-label">Offer Banner 2 (12:2 Ratio — Add Image src)</div>
+        </div>
+        <div class="banner-slide">
+          <img src="../assets/ban3.png" alt="Offer Banner 3 — Women's Heritage Saree &amp; Suit Collection" class="banner-img" />
+          <div class="banner-fallback-label">Offer Banner 3 (12:2 Ratio — Add Image src)</div>
+        </div>
+        <div class="banner-slide">
+          <img src="../assets/ban4.png" alt="Offer Banner 4 — Janmashtami &amp; Wedding Specials" class="banner-img" />
+          <div class="banner-fallback-label">Offer Banner 4 (12:2 Ratio — Add Image src)</div>
+        </div>
+      </div>
+
+      <button type="button" class="banner-arrow prev" id="bannerPrev" aria-label="Previous Offer">&#8249;</button>
+      <button type="button" class="banner-arrow next" id="bannerNext" aria-label="Next Offer">&#8250;</button>
+
+      <div class="banner-dots" id="bannerDots">
+        <button type="button" class="dot active" data-slide="0" aria-label="Banner 1"></button>
+        <button type="button" class="dot" data-slide="1" aria-label="Banner 2"></button>
+        <button type="button" class="dot" data-slide="2" aria-label="Banner 3"></button>
+        <button type="button" class="dot" data-slide="3" aria-label="Banner 4"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 5 MAIN CATEGORIES (Circle Image + Heading Below) -->
+  <section class="circle-categories-section" aria-label="Main Categories">
+    <div class="coll-container">
+      <div class="circle-cat-row" id="mainCategoryRow">
+        <button type="button" class="circle-cat-item" data-main-cat="mens">
+          <div class="circle-img-wrap">
+            <img src="../assets/kurta.png" alt="Men's Collection" />
+          </div>
+          <span>Men's Collection</span>
+        </button>
+
+        <button type="button" class="circle-cat-item" data-main-cat="womens">
+          <div class="circle-img-wrap">
+            <img src="../assets/women.png" alt="Women's Collection" />
+          </div>
+          <span>Women's Collection</span>
+        </button>
+
+        <button type="button" class="circle-cat-item" data-main-cat="kids">
+          <div class="circle-img-wrap">
+            <img src="../assets/kid.png" alt="Kids Collection (Add kids photo)" />
+          </div>
+          <span>Kids Collection</span>
+        </button>
+
+        <button type="button" class="circle-cat-item" data-main-cat="religious">
+          <div class="circle-img-wrap">
+            <img src="../assets/puja.png" alt="Religious &amp; Spiritual Collection" />
+          </div>
+          <span>Religious &amp; Spiritual Collection</span>
+        </button>
+
+        <button type="button" class="circle-cat-item" data-main-cat="festivals">
+          <div class="circle-img-wrap">
+            <img src="../assets/festival.png" alt="Festival &amp; Special Collections" />
+          </div>
+          <span>Festival &amp; Special Collections</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SIDEBAR (Sticky Left) + FILTERS + PRODUCTS (Right) -->
+  <main class="coll-container collection-workspace">
+    <!-- Left Sticky Sidebar: Dynamic Sub-Categories -->
+    <aside class="collection-sidebar" aria-label="Sub Categories">
+      <div class="sidebar-head">
+        <span class="section-label">SUB-CATEGORIES</span>
+        <h2 id="sidebarTitle">Men's Collection</h2>
+      </div>
+
+      <div class="sidebar-groups" id="sidebarGroups"></div>
+
+      <div class="sidebar-extra">
+        <button type="button" class="sidebar-extra-btn" id="offersFilterBtn">Offers &amp; Sales</button>
+        <a href="../main/index.html#contact" class="sidebar-extra-link">Contact Us</a>
+      </div>
+    </aside>
+
+    <!-- Right Area: Filters Bar + Product Grid -->
+    <section class="collection-main">
+      <!-- Filters Section -->
+      <div class="filters-bar" aria-label="Product Filters">
+        <div class="filter-controls">
+          <select id="priceFilter" aria-label="Filter by Price">
+            <option value="all">Price: All</option>
+            <option value="under-1500">Under ₹1,500</option>
+            <option value="1500-3000">₹1,500 – ₹3,000</option>
+            <option value="above-3000">Above ₹3,000</option>
+          </select>
+
+          <select id="sizeFilter" aria-label="Filter by Size">
+            <option value="all">Size: All</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+            <option value="Free Size">Free Size</option>
+          </select>
+
+          <select id="colorFilter" aria-label="Filter by Colour">
+            <option value="all">Colour: All</option>
+            <option value="Ivory">Ivory</option>
+            <option value="Maroon">Maroon</option>
+            <option value="Saffron">Saffron</option>
+            <option value="Gold">Gold</option>
+            <option value="White">White</option>
+          </select>
+
+          <select id="discountFilter" aria-label="Filter by Discount">
+            <option value="0">Discount: All</option>
+            <option value="10">10% &amp; Above</option>
+            <option value="20">20% &amp; Above</option>
+          </select>
+        </div>
+
+        <div class="filter-right">
+          <p class="results-count" id="resultsCount">Showing 0 products</p>
+          <button type="button" class="clear-filters-btn" id="clearFiltersBtn">Reset</button>
+        </div>
+      </div>
+
+      <!-- Active Sub-category indicator & Static/Live Feed Toggle -->
+      <div class="active-filter-banner" id="activeFilterBanner">
+        <span>Viewing: <strong id="activeScopeLabel">All Collections</strong></span>
+        <button type="button" class="feed-mode-btn" id="feedModeBtn" title="Switch between Live MongoDB &amp; Static Sample Data">
+          Feed: Static
+        </button>
+      </div>
+
+      <!-- Product Cards Grid -->
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+  </main>
+
+  <!-- 5. PREMIUM ROUNDED FOOTER (Matching Main Webpage) -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-row">
+          <img src="../assets/logo.png" alt="Vrindavesh Logo" class="brand-logo" />
+          <span class="brand-name footer-brand-name">Vrindavesh</span>
+        </div>
+        <p class="footer-desc">
+          The Soul of Indian Attire. Keeping Indian tradition alive through timeless clothing, craftsmanship, and contemporary elegance.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="../main/index.html#home">Home</a>
+        <a href="collection.html">Collection</a>
+        <a href="../main/index.html#about">About Us</a>
+        <a href="../main/index.html#contact">Contact Us</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Social Media</h4>
+        <a href="../main/index.html#contact">Instagram</a>
+        <a href="../main/index.html#contact">Facebook</a>
+        <a href="../main/index.html#contact">X - Twitter</a>
+        <a href="../main/index.html#contact">Linkedin</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Policies</h4>
+        <a href="../main/index.html#contact">Shipping Policy</a>
+        <a href="../main/index.html#contact">Return &amp; Refund Policy</a>
+        <a href="../main/index.html#contact">Privacy Policy</a>
+        <a href="#terms" data-open-terms>Terms &amp; Conditions</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="currentYear"></span> Vrindavesh. All rights reserved.</p>
+        <p id="adminSecretTrigger">[AKASH SHARMA]</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notice -->
+  <div class="toast-notice" id="collToast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
+  <script src="../shared/terms.js"></script>
+  <script src="../shared/user-store.js"></script>
+  <script src="../shared/profile-menu.js"></script>
+  <script src="collection.js"></script>
+</body>
+</html>

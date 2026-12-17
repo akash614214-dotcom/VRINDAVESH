@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store Settings — Vrindavesh Admin</title>
+  <link rel="stylesheet" href="../main/styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body" data-page-title="Store Settings" data-page-desc="Store configuration">
+  <main class="admin-main">
+    <section class="admin-card">
+      <h2>Shipping, TiteFit &amp; Store Configuration</h2>
+      <form id="settingsForm" class="admin-grid-form">
+        <label>Free Shipping Above (₹) <input type="number" id="setFreeShip" min="0" /></label>
+        <label>Standard Shipping Charge (₹) <input type="number" id="setShipCharge" min="0" /></label>
+        <label>TiteFit Custom Tailoring Charge (₹) <input type="number" id="setTitefitCharge" min="0" placeholder="e.g. 250" /></label>
+        <label>Support Email <input type="email" id="setEmail" placeholder="support@vrindavesh.com" /></label>
+        <label>Support Phone / WhatsApp <input type="text" id="setPhone" placeholder="+91 ..." /></label>
+        <label class="full-span">Homepage Announcement Text <input type="text" id="setAnnouncement" /></label>
+        <label class="full-span chk"><input type="checkbox" id="setCod" checked /> Enable Cash on Delivery (COD)</label>
+        <div class="full-span"><button type="submit" class="btn btn-primary">Save Settings</button></div>
+      </form>
+    </section>
+  </main>
+  <script src="admin-shell.js"></script>
+  <script>
+    const { adminFetch, showAdminToast, logActivity } = window.adminCore;
+    (async () => {
+      const s = await adminFetch("/admin/settings");
+      document.getElementById("setFreeShip").value = s.freeShippingAbove || 0;
+      document.getElementById("setShipCharge").value = s.shippingCharge || 0;
+      document.getElementById("setTitefitCharge").value = s.titefitCharge || 0;
+      document.getElementById("setEmail").value = s.supportEmail || "";
+      document.getElementById("setPhone").value = s.supportPhone || "";
+      document.getElementById("setAnnouncement").value = s.announcementText || "";
+      document.getElementById("setCod").checked = s.codEnabled !== false;
+    })();
+    document.getElementById("settingsForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await adminFetch("/admin/settings", {
+        method: "PUT",
+        body: JSON.stringify({
+          freeShippingAbove: Number(document.getElementById("setFreeShip").value) || 0,
+          shippingCharge: Number(document.getElementById("setShipCharge").value) || 0,
+          titefitCharge: Number(document.getElementById("setTitefitCharge").value) || 0,
+          supportEmail: document.getElementById("setEmail").value.trim(),
+          supportPhone: document.getElementById("setPhone").value.trim(),
+          announcementText: document.getElementById("setAnnouncement").value.trim(),
+          codEnabled: document.getElementById("setCod").checked
+        })
+      });
+      logActivity("Updated store & TiteFit settings");
+      showAdminToast("Settings saved!", "success");
+    });
+  </script>
+</body>
+</html>

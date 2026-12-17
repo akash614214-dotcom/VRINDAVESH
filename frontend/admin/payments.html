@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payments — Vrindavesh Admin</title>
+  <link rel="stylesheet" href="../main/styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body" data-page-title="Payments" data-page-desc="Transactions and refunds">
+  <main class="admin-main">
+    <div class="kpi-grid" id="payKpis"></div>
+    <section class="admin-card">
+      <h2>Transaction &amp; Refund Ledger</h2>
+      <div id="payList" class="stack-list"></div>
+    </section>
+  </main>
+  <script src="admin-shell.js"></script>
+  <script>
+    (async () => {
+      const { adminFetch } = window.adminCore;
+      const orders = await adminFetch("/admin/orders");
+      const totals = { UPI: 0, Card: 0, NetBanking: 0, COD: 0, Cancelled: 0 };
+      orders.forEach((o) => {
+        if (o.status === "Cancelled") totals.Cancelled += o.totalAmount;
+        else if (totals[o.paymentMethod] !== undefined) totals[o.paymentMethod] += o.totalAmount;
+      });
+      document.getElementById("payKpis").innerHTML = `
+        <div class="kpi-box"><span>UPI Collected</span><strong>&#8377;${totals.UPI.toLocaleString("en-IN")}</strong></div>
+        <div class="kpi-box"><span>Card / NetBanking</span><strong>&#8377;${(totals.Card + totals.NetBanking).toLocaleString("en-IN")}</strong></div>
+        <div class="kpi-box"><span>Cash on Delivery</span><strong>&#8377;${totals.COD.toLocaleString("en-IN")}</strong></div>
+        <div class="kpi-box"><span>Cancelled / Refund</span><strong>&#8377;${totals.Cancelled.toLocaleString("en-IN")}</strong></div>
+      `;
+      document.getElementById("payList").innerHTML = orders.map((o) => `
+        <div class="list-item-card">
+          <div><strong>#${o._id.slice(-6).toUpperCase()}</strong> &bull; ${o.shippingAddress?.fullName || ""}<br>
+            <small>${new Date(o.createdAt).toLocaleDateString("en-IN")} &bull; Method: ${o.paymentMethod}</small></div>
+          <span class="status-pill ${o.status === "Cancelled" ? "off" : "on"}">&#8377;${o.totalAmount} (${o.status})</span>
+        </div>`).join("") || "<p>No transactions yet.</p>";
+    })();
+  </script>
+</body>
+</html>

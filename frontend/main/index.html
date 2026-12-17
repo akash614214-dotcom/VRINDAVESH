@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vrindavesh — The Soul of Indian Attire</title>
+
+  <!-- PRD Typography: Playfair Display for headings, Inter for body & buttons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- 1. FLOATING ROUNDED NAVBAR -->
+  <header class="navbar-wrap" id="navbar">
+    <div class="navbar">
+      <!-- Left: Brand Logo & Wordmark -->
+      <a href="#home" class="nav-brand">
+        <img src="../assets/logo.png" alt="Vrindavesh Logo" class="brand-logo" />
+        <img src="../assets/vrindavesh-wordmark.png" alt="Vrindavesh" class="nav-wordmark" />
+      </a>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Center: Navigation Links -->
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" data-en="Home" data-hi="होम">Home</a>
+        <a href="../collection/collection.html" data-en="Collection" data-hi="संग्रह">Collection</a>
+        <a href="#gallery" id="openGalleryLink" data-en="Gallery" data-hi="गैलरी">Gallery</a>
+        <a href="#about" data-en="About Us" data-hi="हमारे बारे में">About Us</a>
+        <a href="#contact" data-en="Contact Us" data-hi="संपर्क करें">Contact Us</a>
+      </nav>
+
+      <!-- Right: Utility Icons + Language (H&E) -->
+      <div class="nav-actions">
+        <button class="icon-btn" id="likedBtn" aria-label="Liked Items" title="Liked Items">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="badge" id="likedCount">0</span>
+        </button>
+
+        <a href="../login/login.html" class="icon-btn" id="profileBtn" aria-label="Profile" title="Sign In / Register">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </a>
+
+        <button class="icon-btn" id="cartBtn" aria-label="Shopping Bag" title="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+
+        <!-- Language Switcher: Hindi & English -->
+        <button class="lang-btn" id="langToggle" aria-label="Switch Language">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span id="langLabel">EN | हिं</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO / LANDING SECTION (Left-Aligned + Wordmark Image + Warm Left Blur) -->
+  <section class="hero" id="home">
+    <div class="hero-bg" style="background-image: url('../assets/hero-bg.png');"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <span class="hero-pill" data-en="ROOTED IN INDIAN HERITAGE" data-hi="भारतीय विरासत से जुड़ा">
+        ROOTED IN INDIAN HERITAGE
+      </span>
+
+      <!-- Uploaded Vrindavesh calligraphy wordmark replacing text heading -->
+      <h1 class="hero-wordmark-wrap">
+        <img
+          src="../assets/vrindavesh-wordmark.png"
+          alt="Vrindavesh — Spiritual Couture, Sacred Ethnic Wear & Textiles"
+          class="hero-wordmark"
+        />
+      </h1>
+
+      <p class="hero-tagline" data-en="The Soul of Indian Attire." data-hi="भारतीय परिधान की आत्मा।">
+        Where Tradition Meets Elegance.
+      </p>
+
+      <div class="hero-divider" aria-hidden="true"></div>
+
+      <p class="hero-subtext"
+         data-en="Authentic kurtas, dhoti-kurta sets, and sacred festive attire crafted for elegance, comfort, and timeless Indian culture."
+         data-hi="सुरुचिपूर्ण, आरामदायक और प्रामाणिक भारतीय पारंपरिक वस्त्र — कुर्ता, धोती-कुर्ता और उत्सव संग्रह।">
+        Authentic kurtas, dhoti-kurta sets, and sacred festive attire crafted for elegance, comfort, and timeless Indian culture.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="../collection/collection.html" class="btn btn-primary" data-en="Shop Now" data-hi="अभी खरीदें">
+          Shop Now
+        </a>
+        <a href="#about" class="btn btn-outline" data-en="Our Heritage" data-hi="हमारी विरासत">
+          Our Heritage
+        </a>
+      </div>
+
+      <div class="hero-highlights">
+        <span data-en="Kurta &amp; Dhoti-Kurta" data-hi="कुर्ता और धोती-कुर्ता">Kurta &amp; Dhoti-Kurta</span>
+        <span data-en="Pooja &amp; Festive Wear" data-hi="पूजा और उत्सव परिधान">Pooja &amp; Festive Wear</span>
+        <span data-en="Authentic Textiles" data-hi="शुद्ध भारतीय वस्त्र">Authentic Textiles</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2B. OUR COLLECTIONS SECTION -->
+  <section class="section collections-section" id="collections">
+    <div class="container">
+      <div class="collections-header">
+        <h2 class="section-title" data-en="Our Collections" data-hi="हमारा संग्रह">Our Collections</h2>
+
+        <p class="collections-subtitle"
+           data-en="Explore our diverse range of traditional wear"
+           data-hi="पारंपरिक परिधानों की हमारी विविध श्रृंखला देखें">
+          Explore our diverse range of traditional wear
+        </p>
+
+        <!-- Category Pills -->
+        <div class="collections-pills" id="collectionPills">
+          <button type="button" class="coll-pill active" data-filter="kurta-sets" data-en="Kurta Sets" data-hi="कुर्ता सेट">Kurta Sets</button>
+          <button type="button" class="coll-pill" data-filter="dhoti" data-en="Dhoti" data-hi="धोती">Dhoti</button>
+          <button type="button" class="coll-pill" data-filter="pooja-wear" data-en="Pooja Wear" data-hi="पूजा परिधान">Pooja Wear</button>
+          <button type="button" class="coll-pill" data-filter="festive-wear" data-en="Festive Wear" data-hi="उत्सव परिधान">Festive Wear</button>
+          <button type="button" class="coll-pill" data-filter="wedding" data-en="Wedding Collection" data-hi="विवाह संग्रह">Wedding Collection</button>
+        </div>
+      </div>
+
+      <!-- 4 Arch Collection Cards -->
+      <div class="collections-grid">
+        <article class="arch-card" data-cat="kurta-sets" data-target-cat="mens">
+          <div class="arch-media">
+            <img src="../assets/kurta.png" alt="Vrindavesh Kurta Sets Collection" />
+          </div>
+          <div class="arch-label-pill">
+            <span data-en="Kurta Sets" data-hi="कुर्ता सेट">Kurta Sets</span>
+            <span aria-hidden="true">&rarr;</span>
+          </div>
+        </article>
+
+        <article class="arch-card" data-cat="dhoti" data-target-cat="mens">
+          <div class="arch-media">
+            <img src="../assets/dhoti.jpg" alt="Vrindavesh Dhoti Collection" />
+          </div>
+          <div class="arch-label-pill">
+            <span data-en="Dhoti" data-hi="धोती">Dhoti</span>
+            <span aria-hidden="true">&rarr;</span>
+          </div>
+        </article>
+
+        <article class="arch-card" data-cat="pooja-wear" data-target-cat="religious">
+          <div class="arch-media">
+            <img src="../assets/puja.png" alt="Vrindavesh Pooja Wear Collection" />
+          </div>
+          <div class="arch-label-pill">
+            <span data-en="Pooja Wear" data-hi="पूजा परिधान">Pooja Wear</span>
+            <span aria-hidden="true">&rarr;</span>
+          </div>
+        </article>
+
+        <article class="arch-card" data-cat="festive-wear" data-target-cat="festivals">
+          <div class="arch-media">
+            <img src="../assets/festival.png" alt="Vrindavesh Festive Wear Collection" />
+          </div>
+          <div class="arch-label-pill">
+            <span data-en="Festive Wear" data-hi="उत्सव परिधान">Festive Wear</span>
+            <span aria-hidden="true">&rarr;</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ABOUT US SECTION -->
+  <section class="section about-section" id="about">
+    <div class="container about-grid">
+      <div class="about-visual">
+        <div class="heritage-arch-frame">
+          <img src="../assets/shop.png" alt="Vrindavesh Traditional Craftsmanship" />
+        </div>
+      </div>
+
+      <div class="about-content">
+        <span class="section-label" data-en="OUR STORY" data-hi="हमारी कहानी">OUR STORY</span>
+        <h2 class="section-title"
+            data-en="Vrindavesh - A Legacy of Trust Since 1990."
+            data-hi="वृन्दावेश – 1990 से विश्वास की एक विरासत।">
+          Vrindavesh - A Legacy of Trust Since 1990.
+        </h2>
+        <p>
+          Our journey began in 1990 with a simple promise — to serve people with honesty, quality and love.
+          <br> 
+          For generations, your trust has been our greatest achievement. Inspired by the timeless culture of Vrindavan and the richness of Indian traditions, VRINDAVESH brings you clothing that celebrates our roots with elegance.
+          From everyday traditional wear to special occasions, every piece reflects our love for Indian heritage.
+          Trends may change, but traditions and trust never fade.
+          <br>
+          VRINDAVESH
+          <br><br>
+          Wear Your Heritage.
+          <br>
+          A Legacy of Trust Since 1990.        </p>
+
+        <div class="about-pillars">
+          <div class="pillar">
+            <strong data-en="Authentic Indian Wear" data-hi="प्रामाणिक भारतीय परिधान">Authentic Indian Wear</strong>
+            <span data-en="Premium kurtas, dhoti-kurta sets, and traditional outfits crafted with comfort and elegance." data-hi="आराम और खूबसूरती के संग तैयार किए गए प्रीमियम कुर्ते, धोती-कुर्ता सेट और पारंपरिक परिधान।">
+              Premium kurtas, dhoti-kurta sets, and traditional outfits crafted with comfort and elegance.
+            </span>
+          </div>
+          <div class="pillar">
+            <strong data-en="A Legacy of Trust" data-hi="विश्वास की एक विरासत">A Legacy of Trust</strong>
+            <span data-en="Serving generations since 1990 with honest service, quality clothing, and timeless traditions." data-hi="1990 से पीढ़ियों तक ईमानदार सेवा, उत्कृष्ट गुणवत्ता और भारतीय परंपराओं के प्रति समर्पण के साथ आपकी सेवा में।">
+              Serving generations since 1990 with honest service, quality clothing, and timeless traditions.
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CONTACT US SECTION -->
+  <section class="section contact-section" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <span class="section-label" data-en="GET IN TOUCH" data-hi="संपर्क करें">GET IN TOUCH</span>
+        <h2 class="section-title" data-en="Contact Vrindavesh" data-hi="वृंदावेश से संपर्क करें">
+          Contact Us
+        </h2>
+        <p data-en="Have questions about sizing, fabrics, or bulk festive orders? Reach out to our team."
+           data-hi="साइज़, कपड़े या उत्सव ऑर्डर के बारे में प्रश्न हैं? हमारी टीम से संपर्क करें।">
+          Have questions about sizing, fabrics, or bulk festive orders? Reach out to our team.
+        </p>
+
+        <div class="contact-cards">
+          <div class="contact-card-item">
+            <strong>Email</strong>
+            <span>Enquiry@vrindavesh.org</span>
+          </div>
+          <div class="contact-card-item">
+            <strong>Phone / WhatsApp</strong>
+            <span>+91 98765 43210</span>
+          </div>
+          <div class="contact-card-item">
+            <strong>Shop Address</strong>
+            <span>Shop No. 13, Shri Banke Bihari Ji Temple ke Samne, Vrindavan, Mathura, Uttar Pradesh, India.</span>
+          </div>
+          <div class="contact-card-item">
+            <strong>Hours</strong>
+            <span>Monday – Saturday,<br> 10:00 AM – 9:00 PM IST</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-group">
+          <label for="contactName" data-en="Full Name" data-hi="पूरा नाम">Full Name</label>
+          <input type="text" id="contactName" placeholder="Enter your name" required />
+        </div>
+        <div class="form-group">
+          <label for="contactEmail" data-en="Email Address" data-hi="ईमेल पता">Email Address</label>
+          <input type="email" id="contactEmail" placeholder="Enter your email" required />
+        </div>
+        <div class="form-group">
+          <label for="contactMessage" data-en="Message" data-hi="संदेश">Message</label>
+          <textarea id="contactMessage" rows="4" placeholder="Write your message..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" data-en="Send Message" data-hi="संदेश भेजें">
+          Send Message
+        </button>
+        <p class="form-status" id="formStatus" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 5. PREMIUM ROUNDED FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-row">
+          <img src="../assets/logo.png" alt="Vrindavesh Logo" class="brand-logo" />
+          <span class="brand-name footer-brand-name">Vrindavesh</span>
+        </div>
+        <p class="footer-desc">
+          The Soul of Indian Attire. Keeping Indian tradition alive through timeless clothing, craftsmanship, and contemporary elegance.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#collection-soon" class="collection-trigger">Collection</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact Us</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Social Media</h4>
+        <a href="#collection-soon" class="collection-trigger">Instagram</a>
+        <a href="#collection-soon" class="collection-trigger">Facebook</a>
+        <a href="#collection-soon" class="collection-trigger">X - Twitter</a>
+        <a href="#collection-soon" class="collection-trigger">Linkedin</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Policies</h4>
+        <a href="#contact">Shipping Policy</a>
+        <a href="#contact">Return &amp; Refund Policy</a>
+        <a href="#contact">Privacy Policy</a>
+        <a href="#terms" data-open-terms>Terms &amp; Conditions</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="currentYear"></span> Vrindavesh. All rights reserved.</p>
+        <p id="adminSecretTrigger">[AKASH SHARMA]</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GALLERY MODAL (Opens ONLY when clicking "Gallery" in the Navbar) -->
+  <div class="modal-backdrop" id="galleryModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-labelledby="galleryModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="section-label">HERITAGE LOOKBOOK</span>
+          <h3 id="galleryModalTitle">Vrindavesh Gallery</h3>
+        </div>
+        <button class="modal-close" id="closeGalleryBtn" aria-label="Close Gallery">&times;</button>
+      </div>
+      <p class="modal-note">
+        This gallery opens only from the navbar. Replace the placeholder slots below with your real photoshoot images.
+      </p>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="../assets/hero-bg.png" alt="Temple Heritage Kurta & Dhoti Look" />
+          <span>Temple Heritage — Kurta &amp; Dhoti</span>
+        </div>
+        <div class="gallery-item gallery-placeholder">
+          <span>[Add Festive Kurta Lookbook Photo]</span>
+        </div>
+        <div class="gallery-item gallery-placeholder">
+          <span>[Add Pooja Wear Lookbook Photo]</span>
+        </div>
+        <div class="gallery-item gallery-placeholder">
+          <span>[Add Fabric Close-up Photo]</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notice for Shop Now / Collection separate window -->
+  <div class="toast-notice" id="toastNotice" role="status" aria-live="polite"></div>
+
+  <script src="../shared/terms.js"></script>
+  <script src="../shared/user-store.js"></script>
+  <script src="../shared/profile-menu.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

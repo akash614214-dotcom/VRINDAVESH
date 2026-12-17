@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Content — Vrindavesh Admin</title>
+  <link rel="stylesheet" href="../main/styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body" data-page-title="Website Content" data-page-desc="Banners and homepage">
+  <main class="admin-main">
+    <div class="report-split">
+      <section class="admin-card">
+        <h2>Offer Banners (12:2 Ratio)</h2>
+        <form id="bannerForm" class="admin-form-stack">
+          <input type="text" id="bannerTitle" placeholder="Banner Title" required />
+          <div class="upload-row">
+            <input type="file" id="bannerFile" accept="image/*" />
+            <button type="button" class="btn-sm-gold" id="uploadBannerBtn">Upload to Cloudinary</button>
+          </div>
+          <input type="text" id="bannerUrl" placeholder="Banner Image URL (or upload above)" required />
+          <select id="bannerProductSelect" aria-label="Link Banner to Product">
+            <option value="">Link to Product on Click (Optional)</option>
+          </select>
+          <input type="number" id="bannerOrder" placeholder="Display Order (1, 2, 3...)" value="1" min="1" />
+          <button type="submit" class="btn btn-primary">Save Banner</button>
+        </form>
+        <div id="bannersList" class="stack-list" style="margin-top:16px;"></div>
+      </section>
+
+      <section class="admin-card">
+        <h2>Homepage Announcement Bar</h2>
+        <form id="announceForm" class="admin-form-stack">
+          <input type="text" id="announceInput" placeholder="e.g. Free shipping above ₹1,999" />
+          <button type="submit" class="btn btn-primary">Update Announcement</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="admin-shell.js"></script>
+  <script>
+    const { adminFetch, showAdminToast, logActivity } = window.adminCore;
+    let productsCache = [];
+
+    document.getElementById("uploadBannerBtn").addEventListener("click", async () => {
+      const f = document.getElementById("bannerFile").files[0];
+      if (!f) return showAdminToast("Select a banner image first.");
+      const fd = new FormData();
+      fd.append("images", f);
+      const res = await adminFetch("/admin/upload?folder=banners", { method: "POST", body: fd });
+      document.getElementById("bannerUrl").value = res.urls[0];
+      showAdminToast("Banner uploaded!", "success");
+    });
+
+    async function loadContent() {
+      const [banners, settings, prods] = await Promise.all([
+        adminFetch("/admin/banners"),
+        adminFetch("/admin/settings"),
+        adminFetch("/admin/products")
+      ]);
+      productsCache = prods;
+      document.getElementById("bannerProductSelect").innerHTML =
+        `<option value="">Link to Product on Click (Optional)</option>` +
+        prods.map((p) => `<option value="${p._id}">${p.productName}</option>`).join("");
+
+      document.getElementById("announceInput").value = settings.announcementText || "";
+      document.getElementById("bannersList").innerHTML = banners.map((b) => {
+        const linked = productsCache.find((p) => p._id === b.targetProductId);
+        return `
+          <div class="list-item-card">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <img src="${b.imageUrl}" alt="${b.title}" style="width:72px;height:28px;object-fit:cover;border-radius:6px;" />
+              <div>
+                <strong>#${b.displayOrder} ${b.title}</strong><br>
+                <small>Opens: ${linked ? linked.productName : "Collection Page"}</small>
+              </div>
+            </div>
+            <button type="button" class="btn-sm-danger" data-del="${b._id}">Delete Banner</button>
+          </div>`;
+      }).join("") || "<p>No dynamic banners added yet.</p>";
+    }
+
+    document.getElementById("bannerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await adminFetch("/admin/banners", {
+        method: "POST",
+        body: JSON.stringify({
+          title: document.getElementById("bannerTitle").value.trim(),
+          imageUrl: document.getElementById("bannerUrl").value.trim(),
+          targetProductId: document.getElementById("bannerProductSelect").value,
+          displayOrder: Number(document.getElementById("bannerOrder").value) || 1
+        })
+      });
+      logActivity("Added website banner");
+      e.target.reset();
+      showAdminToast("Banner saved!", "success");
+      loadContent();
+    });
+
+    document.getElementById("bannersList").addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-del]");
+      if (b) {
+        await adminFetch(`/admin/banners/${b.dataset.del}`, { method: "DELETE" });
+        logActivity("Deleted offer banner");
+        showAdminToast("Banner deleted");
+        loadContent();
+      }
+    });
+
+    document.getElementById("announceForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await adminFetch("/admin/settings", { method: "PUT", body: JSON.stringify({ announcementText: document.getElementById("announceInput").value.trim() }) });
+      logActivity("Updated announcement text");
+      showAdminToast("Announcement saved!", "success");
+    });
+    loadContent();
+  </script>
+</body>
+</html>

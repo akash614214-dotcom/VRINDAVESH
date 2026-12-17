@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orders — Vrindavesh Admin</title>
+  <link rel="stylesheet" href="../main/styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body" data-page-title="Orders" data-page-desc="Orders and returns">
+  <main class="admin-main">
+    <section class="admin-card">
+      <div class="card-head-row">
+        <h2>All Customer Orders</h2>
+        <div class="inline-controls">
+          <select id="statusFilter">
+            <option value="">All Statuses</option>
+            <option value="Order Placed">Order Placed</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Processing">Processing</option>
+            <option value="Shipped">Shipped</option>
+            <option value="Out for Delivery">Out for Delivery</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+      <div id="ordersList" class="stack-list"></div>
+    </section>
+  </main>
+
+  <script src="admin-shell.js"></script>
+  <script>
+    const { adminFetch, showAdminToast, logActivity } = window.adminCore;
+    const STATUSES = ["Order Placed", "Confirmed", "Processing", "Shipped", "Out for Delivery", "Delivered", "Cancelled"];
+
+    async function loadOrders() {
+      const f = document.getElementById("statusFilter").value;
+      const orders = await adminFetch(`/admin/orders${f ? `?status=${encodeURIComponent(f)}` : ""}`);
+      document.getElementById("ordersList").innerHTML = orders.map((o) => `
+        <div class="list-item-card">
+          <div>
+            <strong>#${o._id.slice(-6).toUpperCase()}</strong> &bull; ${o.shippingAddress?.fullName || ""} (${o.shippingAddress?.contact || ""}) &bull; <strong>&#8377;${o.totalAmount}</strong> (${o.paymentMethod})<br>
+            <small>${o.items.map((i) => `${i.productName} [${i.size}] x${i.quantity}`).join(", ")}</small><br>
+            <small>Address: ${o.shippingAddress?.addressLine}, ${o.shippingAddress?.city} - ${o.shippingAddress?.pinCode}</small>
+            ${o.notes ? `<br><small><em>Note: ${o.notes}</em></small>` : ""}
+          </div>
+          <div class="inline-controls">
+            <select data-ord-status="${o._id}">
+              ${STATUSES.map((s) => `<option value="${s}" ${o.status === s ? "selected" : ""}>${s}</option>`).join("")}
+            </select>
+          </div>
+        </div>`).join("") || "<p>No orders found.</p>";
+    }
+
+    document.getElementById("statusFilter").addEventListener("change", loadOrders);
+    document.getElementById("ordersList").addEventListener("change", async (e) => {
+      const sel = e.target.closest("[data-ord-status]");
+      if (!sel) return;
+      await adminFetch(`/admin/orders/${sel.dataset.ordStatus}/status`, { method: "PATCH", body: JSON.stringify({ status: sel.value }) });
+      logActivity(`Updated order status to ${sel.value}`);
+      showAdminToast("Order status updated!", "success");
+    });
+    loadOrders();
+  </script>
+</body>
+</html>

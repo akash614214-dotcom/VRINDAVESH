@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shipping — Vrindavesh Admin</title>
+  <link rel="stylesheet" href="../main/styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body" data-page-title="Shipping" data-page-desc="Delivery and tracking">
+  <main class="admin-main">
+    <section class="admin-card">
+      <h2>Delivery &amp; Estimated Date Manager</h2>
+      <div id="shipList" class="stack-list"></div>
+    </section>
+  </main>
+  <script src="admin-shell.js"></script>
+  <script>
+    const { adminFetch, showAdminToast, logActivity } = window.adminCore;
+    async function loadShipping() {
+      const orders = await adminFetch("/admin/orders");
+      document.getElementById("shipList").innerHTML = orders.map((o) => {
+        const est = o.estimatedDelivery ? new Date(o.estimatedDelivery).toISOString().slice(0, 10) : "";
+        return `
+          <div class="list-item-card">
+            <div>
+              <strong>#${o._id.slice(-6).toUpperCase()}</strong> &bull; ${o.shippingAddress?.city || ""}, PIN: ${o.shippingAddress?.pinCode || ""}<br>
+              <small>Status: <strong>${o.status}</strong></small>
+            </div>
+            <div class="inline-controls">
+              <input type="date" value="${est}" data-est-date="${o._id}" />
+              <button type="button" class="btn-sm-gold" data-save-est="${o._id}">Update Date</button>
+            </div>
+          </div>`;
+      }).join("") || "<p>No shipments yet.</p>";
+    }
+    document.getElementById("shipList").addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-save-est]");
+      if (!b) return;
+      const dateInput = document.querySelector(`[data-est-date="${b.dataset.saveEst}"]`).value;
+      if (!dateInput) return showAdminToast("Pick a delivery date first.");
+      await adminFetch(`/admin/orders/${b.dataset.saveEst}/status`, { method: "PATCH", body: JSON.stringify({ estimatedDelivery: dateInput }) });
+      logActivity(`Updated estimated delivery to ${dateInput}`);
+      showAdminToast("Delivery date updated!", "success");
+    });
+    loadShipping();
+  </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Categories — Vrindavesh Admin</title>
+  <link rel="stylesheet" href="../main/styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body" data-page-title="Categories" data-page-desc="Categories and subcategories">
+  <main class="admin-main">
+    <section class="admin-card">
+      <h2>Add New Category</h2>
+      <form id="categoryForm" class="admin-grid-form">
+        <label>Key (slug) * <input type="text" id="catKey" placeholder="e.g. handloom" required /></label>
+        <label>Category Title * <input type="text" id="catTitle" placeholder="e.g. Handloom Specials" required /></label>
+        <label>Display Order <input type="number" id="catOrder" value="6" min="1" /></label>
+        <label>Circle Image URL <input type="text" id="catImage" placeholder="../assets/kurta.png or Cloudinary URL" /></label>
+        <label class="full-span">Subcategory Group Heading <input type="text" id="catGroupHeading" placeholder="e.g. A. Pure Handloom" required /></label>
+        <label class="full-span">Subcategory Items (comma-separated) <input type="text" id="catGroupItems" placeholder="Khadi Kurta, Cotton Dhoti" required /></label>
+        <div class="full-span"><button type="submit" class="btn btn-primary">Add Category</button></div>
+      </form>
+    </section>
+
+    <section class="admin-card">
+      <h2>Existing Categories</h2>
+      <div id="categoriesList" class="stack-list"></div>
+    </section>
+  </main>
+
+  <script src="admin-shell.js"></script>
+  <script>
+    const { adminFetch, showAdminToast, logActivity } = window.adminCore;
+    async function loadCategories() {
+      const cats = await adminFetch("/admin/categories");
+      document.getElementById("categoriesList").innerHTML = cats.map((c) => `
+        <div class="list-item-card">
+          <div><strong>${c.title}</strong> (${c.key}) &bull; Order: ${c.displayOrder}<br>
+            <small>${(c.groups || []).map((g) => g.heading).join(", ")}</small></div>
+          <button type="button" class="btn-sm-danger" data-del="${c._id}">Delete</button>
+        </div>`).join("");
+    }
+    document.getElementById("categoryForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await adminFetch("/admin/categories", {
+          method: "POST",
+          body: JSON.stringify({
+            key: document.getElementById("catKey").value.trim(),
+            title: document.getElementById("catTitle").value.trim(),
+            displayOrder: Number(document.getElementById("catOrder").value) || 1,
+            circleImage: document.getElementById("catImage").value.trim(),
+            groups: [{ heading: document.getElementById("catGroupHeading").value.trim(), items: document.getElementById("catGroupItems").value.split(",").map((s) => s.trim()).filter(Boolean) }]
+          })
+        });
+        logActivity(`Added category: ${document.getElementById("catTitle").value.trim()}`);
+        e.target.reset();
+        showAdminToast("Category added!", "success");
+        loadCategories();
+      } catch (err) { showAdminToast(err.message); }
+    });
+    document.getElementById("categoriesList").addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-del]");
+      if (b) { await adminFetch(`/admin/categories/${b.dataset.del}`, { method: "DELETE" }); logActivity("Deleted category"); loadCategories(); }
+    });
+    loadCategories();
+  </script>
+</body>
+</html>

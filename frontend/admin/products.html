@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — Vrindavesh Admin</title>
+  <link rel="stylesheet" href="../main/styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body" data-page-title="Products" data-page-desc="Products and variants">
+  <main class="admin-main">
+    <section class="admin-card">
+      <div class="card-head-row">
+        <h2 id="productFormHeading">Add New Product</h2>
+        <button type="button" class="btn-sm-outline" id="resetProductFormBtn">Clear Form</button>
+      </div>
+
+      <form id="productForm" class="admin-grid-form">
+        <input type="hidden" id="prodEditId" />
+
+        <label>Product Name * <input type="text" id="prodName" placeholder="e.g. Handloom Cotton Kurta" required /></label>
+        <label>Main Category *
+          <div class="select-with-add">
+            <select id="prodMainCat" required></select>
+            <button type="button" class="btn-inline-add" id="quickAddCatBtn">+ Add</button>
+          </div>
+        </label>
+        <label>Subcategory *
+          <div class="select-with-add">
+            <select id="prodSubCat" required></select>
+            <button type="button" class="btn-inline-add" id="quickAddSubBtn">+ Add</button>
+          </div>
+        </label>
+        <label>Original Price (₹) * <input type="number" id="prodPrice" min="0" required /></label>
+        <label>Discount Price (₹) <input type="number" id="prodDiscountPrice" min="0" placeholder="Optional" /></label>
+        <label>Stock Quantity * <input type="number" id="prodStock" min="0" value="10" required /></label>
+        <label>Fabric <input type="text" id="prodFabric" placeholder="e.g. Pure Handloom Cotton" /></label>
+        <label>Occasion <input type="text" id="prodOccasion" placeholder="e.g. Pooja, Diwali, Wedding" /></label>
+        <label>Wash Care <input type="text" id="prodWashCare" placeholder="e.g. Gentle Hand Wash" /></label>
+        <label>Dispatch Time <input type="text" id="prodDispatch" value="2-3 business days" /></label>
+
+        <label class="full-span">Availability &amp; Custom Fit
+          <div class="checkbox-row">
+            <label class="chk"><input type="checkbox" id="prodAvailable" checked /> Available</label>
+            <label class="chk"><input type="checkbox" id="prodTitefit" checked /> Allow TiteFit (cm)</label>
+          </div>
+        </label>
+
+        <div class="full-span">
+          <span class="field-cap">Available Sizes:</span>
+          <div class="chip-row" id="prodSizesGroup">
+            <label class="chip"><input type="checkbox" value="S" checked /> S</label>
+            <label class="chip"><input type="checkbox" value="M" checked /> M</label>
+            <label class="chip"><input type="checkbox" value="L" checked /> L</label>
+            <label class="chip"><input type="checkbox" value="XL" checked /> XL</label>
+            <label class="chip"><input type="checkbox" value="XXL" checked /> XXL</label>
+            <label class="chip"><input type="checkbox" value="Free Size" /> Free Size</label>
+          </div>
+        </div>
+
+        <!-- 1st Photo Section: Main Photo -->
+        <div class="admin-card full-span" style="padding:14px; background:rgba(248,244,236,0.75);">
+          <span class="field-cap">1. Main Photo (Cover Image):</span>
+          <div class="upload-row">
+            <input type="file" id="mainPhotoFile" accept="image/*" />
+            <button type="button" class="btn-sm-gold" id="uploadMainPhotoBtn">Upload Main Photo</button>
+          </div>
+          <div id="mainPhotoPreview" class="preview-strip"></div>
+        </div>
+
+        <!-- 2nd Photo Section: Other Photos -->
+        <div class="admin-card full-span" style="padding:14px; background:rgba(248,244,236,0.75);">
+          <span class="field-cap">2. Other Photos (Gallery Views):</span>
+          <div class="upload-row">
+            <input type="file" id="otherPhotoFiles" accept="image/*" multiple />
+            <button type="button" class="btn-sm-gold" id="addImagesBtn">+ Add Images</button>
+          </div>
+          <div id="otherPhotosPreview" class="preview-strip"></div>
+        </div>
+
+        <label class="full-span">Description
+          <textarea id="prodDesc" rows="2" placeholder="Describe fabric, craftsmanship, and fit..."></textarea>
+        </label>
+        <label class="full-span">Specific Requirements / Tailoring Notes
+          <input type="text" id="prodCustomNotes" placeholder="e.g. Custom length available in TiteFit" />
+        </label>
+
+        <div class="full-span">
+          <button type="submit" class="btn btn-primary">Save Product</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="admin-card">
+      <h2>All Products</h2>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr><th>Photo</th><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="productsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Styled Heritage Quick-Add Category / Subcategory Modal -->
+  <div class="modal-backdrop" id="quickCatModal" aria-hidden="true">
+    <div class="modal-box quick-add-modal-box" role="dialog" aria-labelledby="quickCatTitle">
+      <div class="modal-header">
+        <div>
+          <span class="section-label" id="quickCatEyebrow">CATALOG ORGANIZER</span>
+          <h3 id="quickCatTitle">Add New Category</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeQuickCatBtn" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-note" id="quickCatHint">Enter a name below and it will be saved directly to MongoDB.</p>
+      <form id="quickCatForm" class="admin-form-stack">
+        <input type="text" id="quickCatInput" placeholder="Enter name..." required />
+        <div class="quick-add-actions">
+          <button type="button" class="btn-sm-outline" id="cancelQuickCatBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save &amp; Select</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin-shell.js"></script>
+  <script>
+    const { adminFetch, showAdminToast, logActivity } = window.adminCore;
+    let categories = [], products = [], mainPhotoUrl = "", otherPhotoUrls = [];
+
+    function renderMainCategoryOptions(selectTitle) {
+      const mainSel = document.getElementById("prodMainCat");
+      mainSel.innerHTML =
+        categories.map((c) => `<option value="${c.title}">${c.title}</option>`).join("") +
+        `<option value="__add_new__">+ Add Category...</option>`;
+      if (selectTitle) mainSel.value = selectTitle;
+      updateSubcats();
+    }
+
+    function updateSubcats(selectSub) {
+      const mainTitle = document.getElementById("prodMainCat").value;
+      const cat = categories.find((c) => c.title === mainTitle);
+      const subSel = document.getElementById("prodSubCat");
+      const items = (cat?.groups || []).flatMap((g) => [g.heading, ...(g.items || [])]);
+      subSel.innerHTML =
+        items.map((h) => `<option value="${h}">${h}</option>`).join("") +
+        `<option value="__add_new_sub__">+ Add Subcategory...</option>`;
+      if (selectSub) subSel.value = selectSub;
+    }
+
+    const quickModal = document.getElementById("quickCatModal");
+    const quickInput = document.getElementById("quickCatInput");
+    let quickMode = "cat"; // "cat" or "sub"
+
+    function openQuickAdd(mode) {
+      quickMode = mode;
+      if (mode === "cat") {
+        document.getElementById("quickCatEyebrow").textContent = "MAIN CATEGORY";
+        document.getElementById("quickCatTitle").textContent = "Add New Category";
+        document.getElementById("quickCatHint").textContent = "Creates a new collection circle and category in MongoDB.";
+        quickInput.placeholder = "e.g. Handloom Specials";
+      } else {
+        const mainTitle = document.getElementById("prodMainCat").value;
+        document.getElementById("quickCatEyebrow").textContent = mainTitle.toUpperCase();
+        document.getElementById("quickCatTitle").textContent = "Add New Subcategory";
+        document.getElementById("quickCatHint").textContent = `Will be added under "${mainTitle}".`;
+        quickInput.placeholder = "e.g. Chanderi Cotton Kurta";
+      }
+      quickInput.value = "";
+      quickModal.classList.add("open");
+      quickModal.setAttribute("aria-hidden", "false");
+      setTimeout(() => quickInput.focus(), 50);
+    }
+
+    function closeQuickAdd() {
+      quickModal.classList.remove("open");
+      quickModal.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("closeQuickCatBtn").addEventListener("click", closeQuickAdd);
+    document.getElementById("cancelQuickCatBtn").addEventListener("click", closeQuickAdd);
+    quickModal.addEventListener("click", (e) => { if (e.target === quickModal) closeQuickAdd(); });
+    document.getElementById("quickAddCatBtn").addEventListener("click", () => openQuickAdd("cat"));
+    document.getElementById("quickAddSubBtn").addEventListener("click", () => openQuickAdd("sub"));
+
+    // Handle "+ Add Category..." & "+ Add Subcategory..." from dropdowns too
+    document.getElementById("prodMainCat").addEventListener("change", (e) => {
+      if (e.target.value === "__add_new__") {
+        renderMainCategoryOptions();
+        openQuickAdd("cat");
+      } else {
+        updateSubcats();
+      }
+    });
+
+    document.getElementById("prodSubCat").addEventListener("change", (e) => {
+      if (e.target.value === "__add_new_sub__") {
+        updateSubcats();
+        openQuickAdd("sub");
+      }
+    });
+
+    document.getElementById("quickCatForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const val = quickInput.value.trim();
+      if (!val) return;
+      try {
+        if (quickMode === "cat") {
+          const key = val.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+          const created = await adminFetch("/admin/categories", {
+            method: "POST",
+            body: JSON.stringify({ key, title: val, displayOrder: categories.length + 1, groups: [] })
+          });
+          categories.push(created);
+          logActivity(`Added category: ${val}`);
+          showAdminToast("Category added!", "success");
+          closeQuickAdd();
+          renderMainCategoryOptions(val);
+        } else {
+          const mainTitle = document.getElementById("prodMainCat").value;
+          const cat = categories.find((c) => c.title === mainTitle);
+          if (!cat) return;
+          const groups = cat.groups && cat.groups.length ? [...cat.groups] : [{ heading: "General", items: [] }];
+          groups[0].items = [...(groups[0].items || []), val];
+          const updated = await adminFetch(`/admin/categories/${cat._id}`, {
+            method: "PUT",
+            body: JSON.stringify({ groups })
+          });
+          cat.groups = updated.groups;
+          logActivity(`Added subcategory: ${val}`);
+          showAdminToast("Subcategory added!", "success");
+          closeQuickAdd();
+          updateSubcats(val);
+        }
+      } catch (err) {
+        showAdminToast(err.message);
+      }
+    });
+
+    function renderPhotoPreviews() {
+      document.getElementById("mainPhotoPreview").innerHTML = mainPhotoUrl
+        ? `<div class="preview-thumb"><img src="${mainPhotoUrl}" alt="Main photo" /><button type="button" id="rmMainPhoto">&times;</button></div>`
+        : "";
+      document.getElementById("otherPhotosPreview").innerHTML = otherPhotoUrls
+        .map((u, i) => `<div class="preview-thumb"><img src="${u}" alt="Other ${i + 1}" /><button type="button" data-rm-other="${i}">&times;</button></div>`)
+        .join("");
+    }
+
+    document.getElementById("mainPhotoPreview").addEventListener("click", (e) => {
+      if (e.target.id === "rmMainPhoto") { mainPhotoUrl = ""; renderPhotoPreviews(); }
+    });
+    document.getElementById("otherPhotosPreview").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-rm-other]");
+      if (b) { otherPhotoUrls.splice(Number(b.dataset.rmOther), 1); renderPhotoPreviews(); }
+    });
+
+    document.getElementById("uploadMainPhotoBtn").addEventListener("click", async () => {
+      const file = document.getElementById("mainPhotoFile").files[0];
+      if (!file) return showAdminToast("Select a main photo first.");
+      const fd = new FormData();
+      fd.append("images", file);
+      try {
+        const res = await adminFetch("/admin/upload?folder=products", { method: "POST", body: fd });
+        mainPhotoUrl = res.urls[0];
+        renderPhotoPreviews();
+        showAdminToast("Main photo uploaded!", "success");
+      } catch (err) { showAdminToast(err.message); }
+    });
+
+    document.getElementById("addImagesBtn").addEventListener("click", async () => {
+      const files = document.getElementById("otherPhotoFiles").files;
+      if (!files.length) return showAdminToast("Select other images first.");
+      const fd = new FormData();
+      Array.from(files).forEach((f) => fd.append("images", f));
+      try {
+        const res = await adminFetch("/admin/upload?folder=products", { method: "POST", body: fd });
+        otherPhotoUrls.push(...res.urls);
+        renderPhotoPreviews();
+        showAdminToast(`${res.urls.length} image(s) added!`, "success");
+      } catch (err) { showAdminToast(err.message); }
+    });
+
+    async function loadData() {
+      [categories, products] = await Promise.all([adminFetch("/admin/categories"), adminFetch("/admin/products")]);
+      renderMainCategoryOptions();
+      document.getElementById("productsTableBody").innerHTML = products.map((p) => `
+        <tr>
+          <td><img src="${p.images?.[0] || "../assets/kurta.png"}" class="table-thumb" alt="${p.productName}" /></td>
+          <td><strong>${p.productName}</strong><br><small>${p.subcategory}</small></td>
+          <td>${p.mainCategory}</td>
+          <td>&#8377;${p.discountPrice || p.price}</td>
+          <td>${p.stock}</td>
+          <td><button type="button" class="status-pill ${p.isAvailable ? "on" : "off"}" data-avail="${p._id}">${p.isAvailable ? "Available" : "Not Available"}</button></td>
+          <td>
+            <button type="button" class="btn-sm-outline" data-edit="${p._id}">Edit</button>
+            <button type="button" class="btn-sm-outline" data-dup="${p._id}">Copy</button>
+            <button type="button" class="btn-sm-danger" data-del="${p._id}">Delete</button>
+          </td>
+        </tr>`).join("");
+    }
+
+    function resetForm() {
+      document.getElementById("productForm").reset();
+      document.getElementById("prodEditId").value = "";
+      document.getElementById("productFormHeading").textContent = "Add New Product";
+      mainPhotoUrl = "";
+      otherPhotoUrls = [];
+      renderPhotoPreviews();
+    }
+    document.getElementById("resetProductFormBtn").addEventListener("click", resetForm);
+
+    document.getElementById("productForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("prodEditId").value;
+      const images = [mainPhotoUrl, ...otherPhotoUrls].filter(Boolean);
+      const payload = {
+        productName: document.getElementById("prodName").value.trim(),
+        mainCategory: document.getElementById("prodMainCat").value,
+        subcategory: document.getElementById("prodSubCat").value,
+        price: Number(document.getElementById("prodPrice").value),
+        discountPrice: Number(document.getElementById("prodDiscountPrice").value) || 0,
+        stock: Number(document.getElementById("prodStock").value) || 0,
+        fabric: document.getElementById("prodFabric").value.trim(),
+        occasion: document.getElementById("prodOccasion").value.trim(),
+        washCare: document.getElementById("prodWashCare").value.trim(),
+        dispatchDays: document.getElementById("prodDispatch").value.trim(),
+        isAvailable: document.getElementById("prodAvailable").checked,
+        titefitEnabled: document.getElementById("prodTitefit").checked,
+        availableSizes: Array.from(document.querySelectorAll("#prodSizesGroup input:checked")).map((c) => c.value),
+        images,
+        description: document.getElementById("prodDesc").value.trim(),
+        customNotes: document.getElementById("prodCustomNotes").value.trim()
+      };
+      try {
+        if (editId) {
+          await adminFetch(`/admin/products/${editId}`, { method: "PUT", body: JSON.stringify(payload) });
+          logActivity(`Updated product: ${payload.productName}`);
+          showAdminToast("Product updated!", "success");
+        } else {
+          await adminFetch("/admin/products", { method: "POST", body: JSON.stringify(payload) });
+          logActivity(`Added product: ${payload.productName}`);
+          showAdminToast("Product added!", "success");
+        }
+        resetForm();
+        loadData();
+      } catch (err) { showAdminToast(err.message); }
+    });
+
+    document.getElementById("productsTableBody").addEventListener("click", async (e) => {
+      const a = e.target.closest("[data-avail]");
+      if (a) { await adminFetch(`/admin/products/${a.dataset.avail}/availability`, { method: "PATCH" }); logActivity("Toggled availability"); return loadData(); }
+      const d = e.target.closest("[data-dup]");
+      if (d) { await adminFetch(`/admin/products/${d.dataset.dup}/duplicate`, { method: "POST" }); logActivity("Duplicated product"); showAdminToast("Duplicated!", "success"); return loadData(); }
+      const del = e.target.closest("[data-del]");
+      if (del) { await adminFetch(`/admin/products/${del.dataset.del}`, { method: "DELETE" }); logActivity("Deleted product"); showAdminToast("Deleted"); return loadData(); }
+      const ed = e.target.closest("[data-edit]");
+      if (ed) {
+        const p = products.find((x) => x._id === ed.dataset.edit);
+        if (!p) return;
+        document.getElementById("prodEditId").value = p._id;
+        document.getElementById("productFormHeading").textContent = `Editing: ${p.productName}`;
+        document.getElementById("prodName").value = p.productName;
+        renderMainCategoryOptions(p.mainCategory);
+        updateSubcats(p.subcategory);
+        document.getElementById("prodPrice").value = p.price;
+        document.getElementById("prodDiscountPrice").value = p.discountPrice || "";
+        document.getElementById("prodStock").value = p.stock;
+        document.getElementById("prodFabric").value = p.fabric || "";
+        document.getElementById("prodOccasion").value = p.occasion || "";
+        document.getElementById("prodWashCare").value = p.washCare || "";
+        document.getElementById("prodDispatch").value = p.dispatchDays || "";
+        document.getElementById("prodAvailable").checked = p.isAvailable;
+        document.getElementById("prodTitefit").checked = p.titefitEnabled;
+        document.getElementById("prodDesc").value = p.description || "";
+        document.getElementById("prodCustomNotes").value = p.customNotes || "";
+        mainPhotoUrl = (p.images && p.images[0]) || "";
+        otherPhotoUrls = (p.images && p.images.slice(1)) || [];
+        renderPhotoPreviews();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    loadData();
+  </script>
+</body>
+</html>

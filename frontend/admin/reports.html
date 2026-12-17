@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports &amp; Analytics — Vrindavesh Admin</title>
+  <link rel="stylesheet" href="../main/styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body" data-page-title="Reports & Analytics" data-page-desc="Business performance">
+  <main class="admin-main">
+    <div class="report-split">
+      <section class="admin-card">
+        <div class="card-head-row">
+          <h2>Daily Report</h2>
+          <div class="inline-controls">
+            <input type="date" id="dailyDate" />
+            <button type="button" class="btn-sm-gold" id="csvDailyBtn">Export CSV</button>
+          </div>
+        </div>
+        <div id="dailyBody" class="report-body"></div>
+      </section>
+
+      <section class="admin-card">
+        <div class="card-head-row">
+          <h2>Monthly Report</h2>
+          <div class="inline-controls">
+            <input type="month" id="monthlyMonth" />
+            <button type="button" class="btn-sm-gold" id="csvMonthlyBtn">Export CSV</button>
+          </div>
+        </div>
+        <div id="monthlyBody" class="report-body"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="admin-shell.js"></script>
+  <script>
+    const { adminFetch, showAdminToast } = window.adminCore;
+    let dailyData = null, monthlyData = null;
+    const today = new Date().toISOString().slice(0, 10);
+    document.getElementById("dailyDate").value = today;
+    document.getElementById("monthlyMonth").value = today.slice(0, 7);
+
+    function renderStats(d) {
+      const top = (d.topProducts || []).map((t) => `${t.name} (x${t.qty})`).join(", ") || "—";
+      return `
+        <div class="report-stat-line"><span>Total Orders</span><strong>${d.totalOrders}</strong></div>
+        <div class="report-stat-line"><span>Active / Cancelled</span><strong>${d.activeOrders} / ${d.cancelledCount}</strong></div>
+        <div class="report-stat-line"><span>Total Revenue</span><strong>&#8377;${d.revenue.toLocaleString("en-IN")}</strong></div>
+        <div class="report-stat-line"><span>UPI / Card / NetBanking / COD</span>
+          <strong>&#8377;${d.paymentTotals.UPI} / &#8377;${d.paymentTotals.Card} / &#8377;${d.paymentTotals.NetBanking} / &#8377;${d.paymentTotals.COD}</strong></div>
+        <div class="report-stat-line"><span>Top Items</span><strong>${top}</strong></div>`;
+    }
+
+    async function loadDaily() {
+      dailyData = await adminFetch(`/admin/reports/daily?date=${document.getElementById("dailyDate").value}`);
+      document.getElementById("dailyBody").innerHTML = renderStats(dailyData);
+    }
+    async function loadMonthly() {
+      monthlyData = await adminFetch(`/admin/reports/monthly?month=${document.getElementById("monthlyMonth").value}`);
+      document.getElementById("monthlyBody").innerHTML = renderStats(monthlyData);
+    }
+    function exportCSV(rep, file) {
+      if (!rep || !rep.orders?.length) return showAdminToast("No orders to export.");
+      const rows = [["Order ID", "Date", "Customer", "Payment", "Status", "Total"], ...rep.orders.map((o) => [o._id, new Date(o.createdAt).toLocaleDateString("en-IN"), o.shippingAddress?.fullName || "", o.paymentMethod, o.status, o.totalAmount])];
+      const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+      a.download = file;
+      a.click();
+    }
+
+    document.getElementById("dailyDate").addEventListener("change", loadDaily);
+    document.getElementById("monthlyMonth").addEventListener("change", loadMonthly);
+    document.getElementById("csvDailyBtn").addEventListener("click", () => exportCSV(dailyData, `daily-${dailyData?.date}.csv`));
+    document.getElementById("csvMonthlyBtn").addEventListener("click", () => exportCSV(monthlyData, `monthly-${monthlyData?.month}.csv`));
+    loadDaily();
+    loadMonthly();
+  </script>
+</body>
+</html>

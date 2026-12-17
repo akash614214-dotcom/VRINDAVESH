@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Vrindavesh Admin</title>
+  <link rel="stylesheet" href="../main/styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body" data-page-title="Dashboard" data-page-desc="Business overview">
+  <main class="admin-main">
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="report-split">
+      <section class="admin-card">
+        <div class="card-head-row">
+          <h2>Recent Orders</h2>
+          <a href="orders.html" class="btn-sm-outline">Manage All &rarr;</a>
+        </div>
+        <div id="recentOrders" class="stack-list"></div>
+      </section>
+
+      <section class="admin-card">
+        <div class="card-head-row">
+          <h2>Low Stock Alerts (&le; 5)</h2>
+          <a href="inventory.html" class="btn-sm-outline">Restock &rarr;</a>
+        </div>
+        <div id="lowStockList" class="stack-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="admin-shell.js"></script>
+  <script>
+    (async () => {
+      const { adminFetch, showAdminToast } = window.adminCore;
+      try {
+        const [s, orders, products] = await Promise.all([
+          adminFetch("/admin/reports/summary"),
+          adminFetch("/admin/orders"),
+          adminFetch("/admin/products")
+        ]);
+        document.getElementById("kpiGrid").innerHTML = `
+          <div class="kpi-box"><span>Today's Orders</span><strong>${s.todayOrders}</strong></div>
+          <div class="kpi-box"><span>Today's Revenue</span><strong>&#8377;${s.todayRevenue.toLocaleString("en-IN")}</strong></div>
+          <div class="kpi-box"><span>Pending Orders</span><strong>${s.pendingOrders}</strong></div>
+          <div class="kpi-box"><span>Low Stock Alerts</span><strong>${s.lowStockCount}</strong></div>
+          <div class="kpi-box"><span>Total Products</span><strong>${s.totalProducts}</strong></div>
+          <div class="kpi-box"><span>Customers</span><strong>${s.totalCustomers}</strong></div>
+        `;
+        document.getElementById("recentOrders").innerHTML =
+          orders.slice(0, 5).map((o) => `
+            <div class="list-item-card">
+              <span><strong>#${o._id.slice(-6).toUpperCase()}</strong> &bull; ${o.shippingAddress?.fullName || ""}</span>
+              <span>&#8377;${o.totalAmount} &bull; <strong>${o.status}</strong></span>
+            </div>`).join("") || "<p>No orders yet.</p>";
+
+        const low = products.filter((p) => p.stock <= 5);
+        document.getElementById("lowStockList").innerHTML =
+          low.map((p) => `
+            <div class="list-item-card">
+              <span><strong>${p.productName}</strong></span>
+              <span class="status-pill off">Stock: ${p.stock}</span>
+            </div>`).join("") || "<p>All products have healthy stock.</p>";
+      } catch (err) {
+        showAdminToast(err.message);
+      }
+    })();
+  </script>
+</body>
+</html>

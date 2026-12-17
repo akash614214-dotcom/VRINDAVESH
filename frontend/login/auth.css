@@ -1,0 +1,280 @@
+/* =========================================================
+   LOGIN / REGISTER PAGE — TEMPLE ARCH HERITAGE CARD
+   ========================================================= */
+.auth-body {
+  min-height: 100vh;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 68px 16px 32px;
+  overflow-x: hidden;
+}
+
+.auth-bg {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+}
+
+.auth-bg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  background: rgba(48, 37, 31, 0.14);
+}
+
+.auth-back-link {
+  position: fixed;
+  top: 18px;
+  left: 20px;
+  z-index: 10;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background-color: rgba(248, 244, 236, 0.94);
+  border: 1px solid var(--gold);
+  color: var(--maroon);
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(48, 37, 31, 0.16);
+}
+
+.auth-wrapper {
+  position: relative;
+  z-index: 5;
+  width: min(460px, 100%);
+}
+
+/* Login section uses assets/login-bg.png with all form UI overlaid cleanly inside */
+.temple-card {
+  position: relative;
+  background-color: var(--ivory);
+  background-image: url("../assets/login-bg.png");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 2px solid var(--gold);
+  border-radius: 15px;
+  padding: 86px 45px 36px;
+  height: min(630px, 86vh);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 55px rgba(48, 37, 31, 0.35);
+  overflow: hidden;
+}
+
+.auth-header img{
+  scale: 1.8;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 18px;
+  flex-shrink: 0;
+}
+
+.auth-wordmark {
+  width: 190px;
+  max-width: 75%;
+  height: auto;
+  margin: 0 auto 4px;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+.auth-title {
+  font-size: 1.5rem;
+  color: var(--maroon);
+}
+
+/* Login / Register Tabs */
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid rgba(176, 138, 74, 0.4);
+  margin-bottom: 20px;
+  flex-shrink: 0;
+}
+
+.auth-tab {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 10px 0;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--brown-muted);
+  cursor: pointer;
+}
+
+.auth-tab.active {
+  color: var(--maroon);
+  border-bottom-color: var(--maroon);
+}
+
+.auth-form {
+  display: none;
+  gap: 13px;
+}
+
+.auth-form.active {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+}
+
+.auth-form.active::-webkit-scrollbar {
+  width: 5px;
+}
+
+.auth-form.active::-webkit-scrollbar-thumb {
+  background-color: rgba(176, 138, 74, 0.6);
+  border-radius: 999px;
+}
+
+/* Ornate pill-bordered input fields matching the sample */
+.ornate-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: var(--white);
+  border: 1.5px solid rgba(176, 138, 74, 0.7);
+  border-radius: 14px;
+  padding: 2px 12px;
+  box-shadow: inset 0 1px 3px rgba(48, 37, 31, 0.05);
+}
+
+.ornate-field input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 10px 4px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  color: var(--brown);
+}
+
+.eye-btn {
+  background: transparent;
+  border: none;
+  color: var(--brown-muted);
+  font-size: 1.05rem;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.terms-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: var(--brown);
+}
+
+.terms-check input[type="checkbox"] {
+  accent-color: var(--maroon);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.terms-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--maroon);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.btn-heritage {
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold);
+  background: linear-gradient(180deg, #7A2434 0%, var(--maroon) 100%);
+  color: var(--ivory);
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(100, 30, 43, 0.25);
+}
+
+.btn-heritage:hover {
+  background: var(--maroon-dark);
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--brown-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: rgba(176, 138, 74, 0.4);
+}
+
+.btn-google {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(176, 138, 74, 0.6);
+  background-color: var(--white);
+  color: var(--brown);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.btn-google:hover {
+  background-color: var(--sandstone);
+}
+
+.auth-status {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--maroon);
+  text-align: center;
+  min-height: 18px;
+}
+
+/* Shared Terms Modal Body */
+.terms-modal-box {
+  width: min(640px, 100%);
+}
+
+.terms-body {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 22px;
+  font-size: 0.92rem;
+  color: var(--brown-muted);
+}
+
+.terms-footer-action {
+  display: flex;
+  justify-content: flex-end;
+}

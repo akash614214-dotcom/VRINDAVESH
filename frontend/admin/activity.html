@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activity Logs — Vrindavesh Admin</title>
+  <link rel="stylesheet" href="../main/styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body" data-page-title="Activity Logs" data-page-desc="Admin activity and backups">
+  <main class="admin-main">
+    <section class="admin-card">
+      <div class="card-head-row">
+        <h2>Recent Admin Activity</h2>
+        <button type="button" class="btn-sm-gold" id="backupJsonBtn">Download Full JSON Backup</button>
+      </div>
+      <div id="logsList" class="stack-list"></div>
+    </section>
+  </main>
+  <script src="admin-shell.js"></script>
+  <script>
+    const { adminFetch, showAdminToast } = window.adminCore;
+    const logs = JSON.parse(localStorage.getItem("vrindaveshAdminLogs") || "[]");
+    document.getElementById("logsList").innerHTML = logs.map((l) => `
+      <div class="list-item-card"><span>${l.action}</span><small>${l.time}</small></div>`).join("") ||
+      `<div class="list-item-card"><span>No admin activity recorded yet in this browser.</span></div>`;
+
+    document.getElementById("backupJsonBtn").addEventListener("click", async () => {
+      try {
+        const [products, categories, orders, banners, offers, settings] = await Promise.all([
+          adminFetch("/admin/products"), adminFetch("/admin/categories"), adminFetch("/admin/orders"),
+          adminFetch("/admin/banners"), adminFetch("/admin/offers"), adminFetch("/admin/settings")
+        ]);
+        const backup = { exportedAt: new Date().toISOString(), products, categories, orders, banners, offers, settings };
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" }));
+        a.download = `vrindavesh-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        showAdminToast("Backup downloaded!", "success");
+      } catch (err) { showAdminToast(err.message); }
+    });
+  </script>
+</body>
+</html>
